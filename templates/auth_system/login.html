@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Увійти" %}{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-lg">
+      <div class="panel">
+        <div class="panel-body">
+          <p class="eyebrow">{% translate "Раді вас бачити" %}</p>
+          <h1 class="section-title">{% translate "Увійти" %}</h1>
+          <form method="post">
+            {% csrf_token %}
+            <div class="field-group">
+              <label for="username" class="field-label">{% translate "Ім'я користувача" %}</label>
+              <input type="text" class="input-control" id="username" name="username" required>
+            </div>
+            <div class="field-group">
+              <label for="password" class="field-label">{% translate "Пароль" %}</label>
+              <input type="password" class="input-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="button-primary">{% translate "Увійти" %}</button>
+          </form>
+        </div>
+      </div>
+  </div>
+{% endblock %}

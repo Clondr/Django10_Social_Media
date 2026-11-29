@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Список постів" %}{% endblock %}
+
+{% block content %}
+  <header class="page-heading">
+    <p class="eyebrow">{% translate "Спільнота" %}</p>
+    <h1 class="display-title">{% translate "Публікації" %}</h1>
+  </header>
+  <form method="get" action="{% url 'post_list' %}" class="panel panel-body search-form">
+    <div class="field-group">
+      <label class="field-label" for="post-search">{% translate "Пошук публікацій" %}</label>
+      <input class="input-control" id="post-search" type="search" name="q" placeholder="{% translate 'Введіть пошуковий запит' %}" value="{{ search_query }}">
+    </div>
+    <button class="button-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Пошук" %}</button>
+  </form>
+  <ul class="list-stack mt-6 post-feed">
+    {% for post in posts %}
+      <li class="panel panel-body post-feed-card">
+        <div class="post-meta">
+          <a class="person-summary" href="{% url 'profile-view' post.author.id %}">
+            <img src="{{ post.author.profile.avatar.url }}" alt="{% blocktrans with username=post.author.username %}Аватар {{ username }}{% endblocktrans %}" class="person-avatar">
+            <span><strong>{{ post.author.username }}</strong><small>{% blocktrans with username=post.author.username %}Автор: {{ username }}{% endblocktrans %}</small></span>
+          </a>
+        </div>
+        <h2 class="section-title"><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
+        <p class="post-feed-excerpt">{{ post.content|truncatewords:32 }}</p>
+      </li>
+    {% empty %}
+      <li class="panel panel-body empty-state">
+                {% if search_query %}
+          {% blocktrans with query=search_query %}За запитом «{{ query }}» публікацій не знайдено.{% endblocktrans %}
+                {% else %}
+          {% translate "Поки що немає публікацій." %}
+                {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

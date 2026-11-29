@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Список новин" %}{% endblock %}
+
+{% block content %}
+  <header class="page-heading">
+    <p class="eyebrow">{% translate "Оновлення" %}</p>
+    <h1 class="display-title">{% translate "Новини" %}</h1>
+  </header>
+  <form method="get" action="{% url 'news_list' %}" class="panel panel-body search-form">
+    <div class="field-group">
+      <label class="field-label" for="news-search">{% translate "Пошук новин" %}</label>
+      <input class="input-control" id="news-search" type="search" name="q" placeholder="{% translate 'Введіть пошуковий запит' %}" value="{{ search_query }}">
+    </div>
+    <button class="button-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Пошук" %}</button>
+  </form>
+  <ul class="list-stack mt-6 post-feed">
+    {% for news in news_items %}
+      <li class="panel panel-body post-feed-card">
+        <div class="post-meta">
+          {% if news.author %}
+            <a class="person-summary" href="{% url 'profile-view' news.author.id %}">
+              <img src="{{ news.author.profile.avatar.url }}" alt="{% blocktrans with username=news.author.username %}Аватар {{ username }}{% endblocktrans %}" class="person-avatar">
+              <span><strong>{{ news.author.username }}</strong></span>
+            </a>
+          {% else %}
+            <span class="muted-copy">{% translate "Автор не вказаний" %}</span>
+          {% endif %}
+        </div>
+        <h2 class="section-title"><a href="{% url 'news_detail' news.id %}">{{ news.title }}</a></h2>
+        <p class="post-feed-excerpt">{{ news.content|truncatewords:32 }}</p>
+      </li>
+    {% empty %}
+      <li class="panel panel-body empty-state">
+                {% if search_query %}
+          {% blocktrans with query=search_query %}За запитом «{{ query }}» новин не знайдено.{% endblocktrans %}
+                {% else %}
+          {% translate "Поки що немає новин." %}
+                {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

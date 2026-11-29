@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block body_class %} chat-layout{% endblock %}
+{% block title %}{% if participants|length > 2 %}{% translate "Груповий чат" %}{% else %}{% blocktrans with username=other_participant.user.username %}Чат з {{ username }}{% endblocktrans %}{% endif %}{% endblock %}
+{% block content %}
+<div class="chat-page flex flex-col" id="message">
+    <header class="chat-header">
+        <div>
+            <p class="chat-eyebrow">{% if participants|length > 2 %}{% translate "Група" %}{% else %}{% translate "Особистий чат" %}{% endif %}</p>
+            <h1>{% if participants|length > 2 %}{% translate "Груповий чат" %}{% else %}{% blocktrans with username=other_participant.user.username %}Чат з {{ username }}{% endblocktrans %}{% endif %}</h1>
+                <span class="chat-participant-count"><i class="bi bi-people" aria-hidden="true"></i> {% blocktrans with count=participants|length %}Учасників: {{ count }}{% endblocktrans %}</span>
+                <div class="chat-status" aria-live="polite">
+                    <span id="chat-status-dot" class="status-dot" aria-hidden="true" hidden></span>
+                    <span id="chat-status-text"></span>
+                </div>
+        </div>
+        <button type="button" class="btn-circle chat-group-toggle border border-teal-700/30 text-teal-800 dark:border-teal-300/30 dark:text-teal-200" data-group-menu-open aria-controls="group-menu" aria-expanded="false" aria-label="{% translate 'Відкрити властивості чату' %}" title="{% translate 'Властивості чату' %}">
+            <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+        </button>
+    </header>
+    <div class="group-menu-backdrop" data-group-menu-close hidden></div>
+    <aside class="group-menu" id="group-menu" data-group-menu role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="group-menu-title">
+        <div class="group-menu-panel">
+            <div class="group-menu-header">
+                <div>
+                    <p class="chat-eyebrow">{% translate "Налаштування" %}</p>
+                    <h2 id="group-menu-title">{% translate "Властивості чату" %}</h2>
+                </div>
+                <button type="button" class="btn-circle border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-100" data-group-menu-close aria-label="{% translate 'Закрити меню' %}">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <dl class="group-properties">
+                <div><dt>{% translate "Учасники" %}</dt><dd>{{ participants|length }}</dd></div>
+                <div><dt>{% translate "Шифрування" %}</dt><dd><i class="bi bi-shield-check" aria-hidden="true"></i> {% translate "Увімкнено" %}</dd></div>
+                <div><dt>{% translate "Творець" %}</dt><dd>{{ creator.user.username }}</dd></div>
+            </dl>
+
+            {% if can_manage_participants %}
+            <section class="group-menu-section">
+                <h3>{% translate "Додати учасника" %}</h3>
+                <form method="post" action="{% url 'add-participant-to-chat' %}" class="group-add-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="chat_id" value="{{ chat.id }}">
+                    <label class="sr-only" for="participant_id">{% translate "Користувач" %}</label>
+                    <select class="input-control" id="participant_id" name="participant_id" required {% if not available_participants %}disabled{% endif %}>
+                        <option value="">{% translate "Оберіть користувача" %}</option>
+                        {% for participant in available_participants %}
+                        <option value="{{ participant.id }}">{{ participant.user.username }}</option>
+                        {% empty %}
+                        <option value="">{% translate "Немає доступних користувачів" %}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="button-primary btn-icon" {% if not available_participants %}disabled{% endif %}>
+                        <i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "Додати" %}
+                    </button>
+                </form>
+            </section>
+            {% endif %}
+
+            <section class="group-menu-section">
+                <h3>{% translate "Учасники" %}</h3>
+                <ul class="group-participant-list">
+                    {% for participant in participants %}
+                    <li>
+                        <span class="participant-name"><i class="bi bi-person-circle" aria-hidden="true"></i> {{ participant.user.username }}</span>
+                        {% if participant == creator %}<span class="participant-role">{% translate "Творець" %}</span>{% endif %}
+                        {% if can_manage_participants and participant != creator %}
+                        <form method="post" action="{% url 'remove-participant-from-chat' chat.id participant.id %}">
+                            {% csrf_token %}
+                            <a href="{% url 'profile-view' participant.user.id %}" class="participant-profile-link" aria-label="{% blocktrans with username=participant.user.username %}Переглянути профіль {{ username }}{% endblocktrans %}" title="{% translate 'Переглянути профіль' %}">
+                                <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+                            </a>
+                            <button type="submit" class="button-danger button-small button-outline" aria-label="{% blocktrans with username=participant.user.username %}Видалити {{ username }}{% endblocktrans %}" title="{% translate 'Видалити учасника' %}">
+                                <i class="bi bi-person-dash" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            {% if can_leave_group %}
+            <section class="group-menu-section">
+                <form method="post" action="{% url 'leave-chat' chat.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="button-danger button-outline w-full">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> {% translate "Покинути групу" %}
+                    </button>
+                </form>
+            </section>
+            {% endif %}
+        </div>
+    </aside>
+    <div class="chat-messages min-h-0 flex-1 overflow-auto">
+        {% for message in chat_messages %}
+        <div class="message-row items-end gap-2 {% if message.sender == request.user.profile %}sent{% else %}received{% endif %}">
+            
+            {% if message.sender.user.username != request.user.username %}
+            <img src="{{ message.sender.avatar.url }}" alt="{% blocktrans with username=message.sender.user.username %}Аватар {{ username }}{% endblocktrans %}" class="message-avatar h-12 w-12 min-w-12 rounded-full object-cover">
+            {% endif %}
+
+            <div class="message encrypted-message" data-ciphertext="{{ message.ciphertext }}"
+                data-nonce="{{ message.nonce }}"
+                {% if message.id %}data-message-id="{{ message.id }}"{% endif %}
+                {% if message.file %}data-file-url="{{ message.file.url }}" data-file-name="{{ message.file.name|cut:'message_files/' }}"{% endif %}
+                {% if message.sender == request.user.profile and message.self_ciphertext %}data-self-ciphertext="{{ message.self_ciphertext }}" data-self-nonce="{{ message.self_nonce }}"{% endif %}
+                data-sender-public-key="{{ message.sender_public_key|escape }}">
+                <p class="message-content">{% translate "Розшифрування..." %}</p>
+                <small>{{ message.timestamp|date:"H:i d.m.Y" }}</small>
+                {% if message.sender.user.username != request.user.username %}
+                <p class="message-sender">{{ message.sender.user.username }}</p>
+                {% endif %}
+                {% if message.file %}
+                {% if message.file_kind == 'image' %}
+                <img src="{{ message.file.url }}" alt="{% translate 'Зображення' %}" class="message-attachment attachment-image">
+                {% elif message.file_kind == 'video' %}
+                <video controls preload="metadata" class="message-attachment attachment-video">
+                    <source src="{{ message.file.url }}">
+                </video>
+                {% elif message.file_kind == 'audio' %}
+                <audio controls preload="metadata" class="message-attachment attachment-audio">
+                    <source src="{{ message.file.url }}">
+                </audio>
+                {% else %}
+                <a href="{{ message.file.url }}" class="message-attachment attachment-file" target="_blank"
+                    rel="noopener">
+                    <span class="bi bi-file-earmark"></span>
+                    <span>{{ message.file.name|cut:'message_files/' }}</span>
+                </a>
+                {% endif %}{% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="muted-copy">{% translate "Немає повідомлень у цьому чаті." %}</p>
+        {% endfor %}
+    </div>
+
+    <form class="chat-composer form mt-auto pt-4" method="post" enctype="multipart/form-data" action="{% url 'send-message' chat.id %}"
+        data-encrypted-message-form data-key-url="{% url 'register-public-key' %}"
+        data-chat-id="{{ chat.id }}"
+        data-recipient-public-key="{{ recipient_public_key|escape }}">
+        {% csrf_token %}
+        <div class="field-group">
+            <label for="content" class="field-label">{% translate "Ваше повідомлення" %}</label>
+            <textarea class="input-control" id="content" name="content" rows="3"></textarea>
+            <input type="hidden" name="ciphertext">
+            <input type="hidden" name="nonce">
+            
+            <input type="file" name="file" class="w-full 
+            text-sm text-gray-500 file:mr-3 file:py-1 
+            file:px-3 file:rounded-lg file:border-0 
+            file:bg-slate-50 file:text-slate-600 
+            hover:file:bg-slate-100">
+            
+            <input type="hidden" name="self_ciphertext">
+            <input type="hidden" name="self_nonce">
+            <input type="hidden" name="public_key">
+        </div>
+        <button class="button-primary" type="submit">{% translate "Відправити" %}</button>
+        <div class="encryption-status muted-copy" role="status"></div>
+    </form>
+</div>
+{{ chat.id|json_script:"room-name" }}
+{{ request.user.profile.id|json_script:"my-profile-id" }}
+{{ creator.id|json_script:"chat-creator-id" }}
+<script src="{% static 'chat-socket.js' %}?v=8"></script>
+{% endblock %}

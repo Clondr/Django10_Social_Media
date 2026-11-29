@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% translate "Усі сповіщення" %}{% endblock %}
+{% block content %}
+  <header class="page-heading">
+    <p class="eyebrow">{% translate "Оновлення" %}</p>
+    <h1 class="display-title">{% translate "Сповіщення" %}</h1>
+  </header>
+  <ul class="list-stack">
+    {% for notice in notices %}
+      <li class="list-item notice-item {% if not notice.is_read %}notice-unread{% endif %}">
+        {{ notice.message }}
+        {% if notice.type_notice == 'friend_request' and notice.request_for_friendship %}
+          <a href="{% url 'accept-friend-request' notice.request_for_friendship.id %}" class="button-success button-small">{% translate "Прийняти" %}</a>
+          <a href="{% url 'decline-friend-request' notice.request_for_friendship.id %}" class="button-danger button-small">{% translate "Відхилити" %}</a>
+        {% else %}
+          <form method="post" action="{% url 'mark-notice-as-read' notice.id %}" style="display: inline;">
+          {% csrf_token %}
+          <button type="submit" class="button-secondary button-small"{% if notice.is_read %} disabled{% endif %}>{% translate "Позначити як прочитане" %}</button>
+        </form>
+        <form method="post" action="{% url 'delete-notice' notice.id %}" style="display: inline;">
+          {% csrf_token %}
+          <button type="submit" class="button-danger button-small">{% translate "Видалити" %}</button>
+        </form>
+          {% endif %}
+        {% if notice.request_for_friendship %}
+          <a href="{% url 'profile-view' notice.request_for_friendship.sender.user.id %}" class="button-primary button-small">{% translate "Переглянути профіль" %}</a>
+          <a href="{% url 'create-chat' notice.request_for_friendship.sender.id %}" class="button-primary button-small">{% translate "Перейти до чату" %}</a>
+        {% endif %}
+        <time class="muted-copy notice-date" datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|date:"d M Y H:i" }}</time>
+      </li>
+    {% empty %}
+      <li class="list-item empty-state">{% translate "У вас поки немає сповіщень." %}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% block title %}{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}{% endblock %}
+{% block content %}
+  {% if request.LANGUAGE_CODE == 'ru' %}
+  <div id="home-content-ru">
+    <section class="home-hero">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <p class="eyebrow">Современное пространство для общения</p>
+          <h1 class="display-title">Django10 Social Media</h1>
+          <p class="lead-copy">
+            Это социальная платформа на Django, объединяющая ленту публикаций, личные профили,
+            приватные чаты, новости и инструменты для общения. Здесь можно пройти весь путь
+            взаимодействия: создать аккаунт, делиться контентом, находить людей, обсуждать
+            публикации и оставаться на связи.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          {% if request.user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="button-primary">Мой профиль</a>
+            <a href="{% url 'post_list' %}" class="button-secondary">Открыть ленту</a>
+          {% else %}
+            <a href="{% url 'register' %}" class="button-primary">Создать аккаунт</a>
+            <a href="{% url 'login' %}" class="button-secondary">Войти</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-3">
+      <article class="panel panel-body">
+        <p class="eyebrow">Профиль</p>
+        <h2 class="section-title">Ваше пространство</h2>
+        <p class="muted-copy">
+          Создайте профиль, добавьте аватар и расскажите о себе. Настройте личные данные
+          и уведомления, чтобы сделать общение удобнее.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Контент</p>
+        <h2 class="section-title">Публикации и новости</h2>
+        <p class="muted-copy">
+          Делитесь постами и медиафайлами, читайте новости, обсуждайте публикации в комментариях
+          и выражайте своё мнение с помощью реакций.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Общение</p>
+        <h2 class="section-title">Личные чаты</h2>
+        <p class="muted-copy">
+          Находите пользователей, отправляйте запросы в друзья и общайтесь в приватных чатах.
+          Уведомления помогут не пропустить важные события.
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-8 panel">
+      <div class="panel-body">
+        <p class="eyebrow">Возможности платформы</p>
+        <h2 class="section-title">Всё необходимое для социальной сети</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <ul class="list-stack">
+            <li class="list-item"><span><strong>Аккаунт и профиль</strong><br><span class="muted-copy">Регистрация, вход, редактирование личных данных, биографии и аватара.</span></span></li>
+            <li class="list-item"><span><strong>Социальные связи</strong><br><span class="muted-copy">Подписки, рекомендации, запросы в друзья и управление контактами.</span></span></li>
+            <li class="list-item"><span><strong>Посты и новости</strong><br><span class="muted-copy">Публикация текста и файлов, просмотр ленты и новостных материалов.</span></span></li>
+            <li class="list-item"><span><strong>Комментарии и реакции</strong><br><span class="muted-copy">Обсуждайте публикации и реагируйте на контент с помощью лайков и дизлайков.</span></span></li>
+          </ul>
+          <ul class="list-stack">
+            <li class="list-item"><span><strong>Приватные чаты</strong><br><span class="muted-copy">Обменивайтесь сообщениями, редактируйте переписку и находите собеседников.</span></span></li>
+            <li class="list-item"><span><strong>Защищённый обмен</strong><br><span class="muted-copy">Поддерживается обмен открытыми криптографическими ключами для шифрования сообщений.</span></span></li>
+            <li class="list-item"><span><strong>Уведомления</strong><br><span class="muted-copy">Получайте информацию о событиях и настройте предпочтительные типы уведомлений.</span></span></li>
+            <li class="list-item"><span><strong>Администрирование</strong><br><span class="muted-copy">Роль администратора предоставляет инструменты для управления контентом и модерации.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-2">
+      <article class="panel panel-body">
+        <p class="eyebrow">О проекте</p>
+        <h2 class="section-title">Отличная основа для обучения и демонстрации</h2>
+        <p class="muted-copy">
+          Django10 Social Media показывает, как на Django можно объединить профили, публикации,
+          социальные связи, обмен сообщениями и модерацию. Проект подходит для изучения веб-разработки,
+          демонстрации функциональности и дальнейшего развития идеи.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Технологии</p>
+        <h2 class="section-title">Современная веб-основа</h2>
+        <p class="muted-copy">
+          В проекте используются Django, SQLite, HTML, CSS, JavaScript, Tailwind CSS и Bootstrap Icons.
+          Также предусмотрены загрузка медиафайлов и асинхронные технологии для чатов.
+        </p>
+      </article>
+    </section>
+  </div>
+  {% endif %}
+
+  {% if request.LANGUAGE_CODE == 'en' %}
+  <div id="home-content-en">
+    <section class="home-hero">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <p class="eyebrow">A modern space to connect</p>
+          <h1 class="display-title">Django10 Social Media</h1>
+          <p class="lead-copy">
+            Django10 Social Media is a Django-powered platform that brings together a post feed,
+            personal profiles, private chats, news, and social features. It supports the complete
+            user journey: create an account, share content, discover people, join conversations,
+            and stay connected.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          {% if request.user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="button-primary">My profile</a>
+            <a href="{% url 'post_list' %}" class="button-secondary">Open the feed</a>
+          {% else %}
+            <a href="{% url 'register' %}" class="button-primary">Create an account</a>
+            <a href="{% url 'login' %}" class="button-secondary">Sign in</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-3">
+      <article class="panel panel-body">
+        <p class="eyebrow">Profile</p>
+        <h2 class="section-title">Your personal space</h2>
+        <p class="muted-copy">
+          Create a profile, add an avatar, and introduce yourself. Update your personal details
+          and notification preferences to make the experience your own.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Content</p>
+        <h2 class="section-title">Posts and news</h2>
+        <p class="muted-copy">
+          Share posts and media, catch up on news, discuss publications in comments,
+          and express your opinion with reactions.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Communication</p>
+        <h2 class="section-title">Private messaging</h2>
+        <p class="muted-copy">
+          Find users, send friendship requests, and connect through private chats.
+          Notifications help you stay up to date with important activity.
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-8 panel">
+      <div class="panel-body">
+        <p class="eyebrow">Platform features</p>
+        <h2 class="section-title">Everything you need for a social network</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <ul class="list-stack">
+            <li class="list-item"><span><strong>Accounts and profiles</strong><br><span class="muted-copy">Sign up, sign in, and manage your personal details, bio, and avatar.</span></span></li>
+            <li class="list-item"><span><strong>Social connections</strong><br><span class="muted-copy">Follow users, explore recommendations, send friend requests, and manage connections.</span></span></li>
+            <li class="list-item"><span><strong>Posts and news</strong><br><span class="muted-copy">Publish text and files, browse the feed, and read news updates.</span></span></li>
+            <li class="list-item"><span><strong>Comments and reactions</strong><br><span class="muted-copy">Discuss posts and respond to content with likes and dislikes.</span></span></li>
+          </ul>
+          <ul class="list-stack">
+            <li class="list-item"><span><strong>Private chats</strong><br><span class="muted-copy">Exchange messages, manage conversations, and find people to chat with.</span></span></li>
+            <li class="list-item"><span><strong>Secure communication</strong><br><span class="muted-copy">Public-key exchange is supported for encrypted messaging.</span></span></li>
+            <li class="list-item"><span><strong>Notifications</strong><br><span class="muted-copy">Keep up with activity and choose which types of notifications you receive.</span></span></li>
+            <li class="list-item"><span><strong>Administration</strong><br><span class="muted-copy">Administrator tools support content management and moderation.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-2">
+      <article class="panel panel-body">
+        <p class="eyebrow">About the project</p>
+        <h2 class="section-title">A great foundation for learning and demos</h2>
+        <p class="muted-copy">
+          Django10 Social Media demonstrates how Django can bring profiles, publishing,
+          social connections, messaging, and moderation together. It is suitable for learning
+          web development, showcasing product functionality, and building on a new idea.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Technology</p>
+        <h2 class="section-title">A modern web foundation</h2>
+        <p class="muted-copy">
+          The project uses Django, SQLite, HTML, CSS, JavaScript, Tailwind CSS, and Bootstrap Icons.
+          It also supports media uploads and asynchronous technologies for chat.
+        </p>
+      </article>
+    </section>
+  </div>
+  {% endif %}
+
+  {% if request.LANGUAGE_CODE == 'uk' %}
+  <div id="home-content-uk">
+    <section class="home-hero">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <p class="eyebrow">Сучасний простір для спілкування</p>
+          <h1 class="display-title">Django10 Social Media</h1>
+          <p class="lead-copy">
+            Django10 Social Media — це соціальна платформа на Django, що поєднує стрічку дописів,
+            особисті профілі, приватні чати, новини та інструменти для взаємодії. Тут можна пройти
+            весь шлях: створити обліковий запис, ділитися контентом, знаходити людей, обговорювати
+            публікації та залишатися на зв’язку.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          {% if request.user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="button-primary">Мій профіль</a>
+            <a href="{% url 'post_list' %}" class="button-secondary">Відкрити стрічку</a>
+          {% else %}
+            <a href="{% url 'register' %}" class="button-primary">Створити обліковий запис</a>
+            <a href="{% url 'login' %}" class="button-secondary">Увійти</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-3">
+      <article class="panel panel-body">
+        <p class="eyebrow">Профіль</p>
+        <h2 class="section-title">Ваш особистий простір</h2>
+        <p class="muted-copy">
+          Створіть профіль, додайте аватар і розкажіть про себе. Редагуйте особисті дані
+          та налаштування сповіщень, щоб зробити взаємодію зручнішою.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Контент</p>
+        <h2 class="section-title">Дописи та новини</h2>
+        <p class="muted-copy">
+          Публікуйте дописи й медіафайли, стежте за новинами, обговорюйте публікації в коментарях
+          і висловлюйте свою думку за допомогою реакцій.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Спілкування</p>
+        <h2 class="section-title">Приватні чати</h2>
+        <p class="muted-copy">
+          Знаходьте користувачів, надсилайте запити в друзі та спілкуйтеся в приватних чатах.
+          Сповіщення допоможуть не пропустити важливі події.
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-8 panel">
+      <div class="panel-body">
+        <p class="eyebrow">Можливості платформи</p>
+        <h2 class="section-title">Усе необхідне для соціальної мережі</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <ul class="list-stack">
+            <li class="list-item"><span><strong>Обліковий запис і профіль</strong><br><span class="muted-copy">Реєстрація, вхід, редагування особистих даних, біографії та аватара.</span></span></li>
+            <li class="list-item"><span><strong>Соціальні зв’язки</strong><br><span class="muted-copy">Підписки, рекомендації, запити в друзі та керування контактами.</span></span></li>
+            <li class="list-item"><span><strong>Дописи та новини</strong><br><span class="muted-copy">Публікація тексту й файлів, перегляд стрічки та новинних матеріалів.</span></span></li>
+            <li class="list-item"><span><strong>Коментарі та реакції</strong><br><span class="muted-copy">Обговорюйте публікації та реагуйте на контент за допомогою вподобань і дизлайків.</span></span></li>
+          </ul>
+          <ul class="list-stack">
+            <li class="list-item"><span><strong>Приватні чати</strong><br><span class="muted-copy">Обмінюйтеся повідомленнями, редагуйте листування та знаходьте співрозмовників.</span></span></li>
+            <li class="list-item"><span><strong>Захищене спілкування</strong><br><span class="muted-copy">Підтримується обмін відкритими криптографічними ключами для шифрування повідомлень.</span></span></li>
+            <li class="list-item"><span><strong>Сповіщення</strong><br><span class="muted-copy">Стежте за подіями та налаштовуйте типи сповіщень, які хочете отримувати.</span></span></li>
+            <li class="list-item"><span><strong>Адміністрування</strong><br><span class="muted-copy">Роль адміністратора надає інструменти для керування контентом і модерації.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-2">
+      <article class="panel panel-body">
+        <p class="eyebrow">Про проєкт</p>
+        <h2 class="section-title">Чудова основа для навчання та демонстрацій</h2>
+        <p class="muted-copy">
+          Django10 Social Media демонструє, як за допомогою Django об’єднати профілі, публікації,
+          соціальні зв’язки, обмін повідомленнями та модерацію. Проєкт підходить для навчання
+          веброзробки, демонстрації функціональності та подальшого розвитку ідеї.
+        </p>
+      </article>
+      <article class="panel panel-body">
+        <p class="eyebrow">Технології</p>
+        <h2 class="section-title">Сучасна вебоснова</h2>
+        <p class="muted-copy">
+          У проєкті використовуються Django, SQLite, HTML, CSS, JavaScript, Tailwind CSS і Bootstrap Icons.
+          Також передбачено завантаження медіафайлів та асинхронні технології для чатів.
+        </p>
+      </article>
+    </section>
+  </div>
+  {% endif %}
+{% endblock %}

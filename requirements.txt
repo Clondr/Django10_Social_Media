@@ -1,0 +1,7 @@
+Django==6.0.6
+channels>=4.3,<5
+daphne>=4.2,<5
+channels-redis>=4.3,<5
+python-dotenv>=1.0,<2
+Pillow>=12,<13
+python-magic>=0.4.27

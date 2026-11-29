@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Реєстрація" %}{% endblock %}
+
+{% block content %}
+    <div class="mx-auto max-w-2xl">
+    <p class="eyebrow">{% translate "Почніть спілкування" %}</p>
+    <h1 class="section-title">{% translate "Створити обліковий запис" %}</h1>
+    <form class="panel panel-body form-stack" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button-primary" type="submit">{% translate "Зареєструватися" %}</button>
+    </form>
+    </div>
+{% endblock %}

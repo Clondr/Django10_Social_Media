@@ -1,0 +1,329 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Профіль користувача"
+msgstr "User profile"
+
+msgid "Аватар %(username)s"
+msgstr "%(username)s's avatar"
+
+msgid "Біографія"
+msgstr "About"
+
+msgid "Ви друзі"
+msgstr "You are friends"
+
+msgid "Почати чат"
+msgstr "Start a chat"
+
+msgid "Цей користувач надіслав вам запит у друзі"
+msgstr "This person sent you a friend request"
+
+msgid "Прийняти запит"
+msgstr "Accept request"
+
+msgid "Відхилити"
+msgstr "Decline"
+
+msgid "Запит у друзі надіслано"
+msgstr "Friend request sent"
+
+msgid "Додати в друзі"
+msgstr "Add friend"
+
+msgid "Пошук користувачів для чату"
+msgstr "Find people"
+
+msgid "Спільнота"
+msgstr "Community"
+
+msgid "Знайдіть людей"
+msgstr "Find people"
+
+msgid "Шукайте користувачів, щоб почати чат або додати їх у друзі."
+msgstr "Search for people to start a chat or add them as friends."
+
+msgid "Ім'я користувача"
+msgstr "Username"
+
+msgid "Введіть ім’я користувача"
+msgstr "Enter a username"
+
+msgid "Пошук"
+msgstr "Search"
+
+msgid "Результати пошуку"
+msgstr "Search results"
+
+msgid "Видалити з друзів"
+msgstr "Remove friend"
+
+msgid "Очікує вашої відповіді"
+msgstr "Awaiting your response"
+
+msgid "Прийняти"
+msgstr "Accept"
+
+msgid "Запит надіслано"
+msgstr "Request sent"
+
+msgid "Написати"
+msgstr "Message"
+
+msgid "Користувачів не знайдено."
+msgstr "No people found."
+
+msgid "Введіть ім’я користувача, щоб розпочати пошук."
+msgstr "Enter a username to start searching."
+
+msgid "Профіль"
+msgstr "Profile"
+
+msgid "Обліковий запис"
+msgstr "Account"
+
+msgid "Мій профіль"
+msgstr "My profile"
+
+msgid "Ви ще не додали біографію."
+msgstr "You haven't added a bio yet."
+
+msgid "Змінити профіль"
+msgstr "Edit profile"
+
+msgid "Налаштування сповіщень"
+msgstr "Notification settings"
+
+msgid "Друзі"
+msgstr "Friends"
+
+msgid "У вас поки немає друзів."
+msgstr "You don't have any friends yet."
+
+msgid "Редагування профілю"
+msgstr "Edit profile"
+
+msgid "Зберегти фото"
+msgstr "Save photo"
+
+msgid "Скинути аватар"
+msgstr "Reset avatar"
+
+msgid "Зберегти зміни"
+msgstr "Save changes"
+
+msgid "Особисті дані"
+msgstr "Personal details"
+
+msgid "Ім'я"
+msgstr "First name"
+
+msgid "Прізвище"
+msgstr "Last name"
+
+msgid "Змінити налаштування"
+msgstr "Change settings"
+
+msgid "Увійти"
+msgstr "Sign in"
+
+msgid "Раді вас бачити"
+msgstr "Welcome back"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Реєстрація"
+msgstr "Sign up"
+
+msgid "Почніть спілкування"
+msgstr "Join the conversation"
+
+msgid "Створити обліковий запис"
+msgstr "Create an account"
+
+msgid "Зареєструватися"
+msgstr "Create account"
+
+msgid "Завантажити аватар"
+msgstr "Upload an avatar"
+
+msgid "Макс. розмір: 1 МБ. Дозволені формати: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+msgstr "Max size: 1 MB. Allowed formats: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+
+msgid "Отримувати сповіщення про підписки"
+msgstr "Receive subscription notifications"
+
+msgid "Отримувати сповіщення про запити на дружбу"
+msgstr "Receive friend request notifications"
+
+msgid "Отримувати сповіщення про адміністрування"
+msgstr "Receive administration notifications"
+
+msgid "Отримувати інші сповіщення"
+msgstr "Receive other notifications"
+
+msgid "Груповий чат"
+msgstr "Group chat"
+
+msgid "Чат з %(username)s"
+msgstr "Chat with %(username)s"
+
+msgid "Група"
+msgstr "Group"
+
+msgid "Особистий чат"
+msgstr "Direct message"
+
+msgid "Учасників: %(count)s"
+msgstr "Participants: %(count)s"
+
+msgid "Відкрити властивості чату"
+msgstr "Open chat details"
+
+msgid "Властивості чату"
+msgstr "Chat details"
+
+msgid "Закрити меню"
+msgstr "Close menu"
+
+msgid "Учасники"
+msgstr "Participants"
+
+msgid "Шифрування"
+msgstr "Encryption"
+
+msgid "Увімкнено"
+msgstr "Enabled"
+
+msgid "Творець"
+msgstr "Creator"
+
+msgid "Додати учасника"
+msgstr "Add participant"
+
+msgid "Користувач"
+msgstr "User"
+
+msgid "Оберіть користувача"
+msgstr "Choose a user"
+
+msgid "Немає доступних користувачів"
+msgstr "No users available"
+
+msgid "Додати"
+msgstr "Add"
+
+msgid "Переглянути профіль"
+msgstr "View profile"
+
+msgid "Переглянути профіль %(username)s"
+msgstr "View %(username)s's profile"
+
+msgid "Видалити %(username)s"
+msgstr "Remove %(username)s"
+
+msgid "Видалити учасника"
+msgstr "Remove participant"
+
+msgid "Покинути групу"
+msgstr "Leave group"
+
+msgid "Розшифрування..."
+msgstr "Decrypting..."
+
+msgid "Зображення"
+msgstr "Image"
+
+msgid "Немає повідомлень у цьому чаті."
+msgstr "There are no messages in this chat yet."
+
+msgid "Ваше повідомлення"
+msgstr "Your message"
+
+msgid "Відправити"
+msgstr "Send"
+
+msgid "Список чатів"
+msgstr "Chats"
+
+msgid "Спілкування"
+msgstr "Messaging"
+
+msgid "Ваші чати"
+msgstr "Your chats"
+
+msgid "Група · %(count)s учасників"
+msgstr "Group · %(count)s participants"
+
+msgid "Чат № %(id)s"
+msgstr "Chat #%(id)s"
+
+msgid "Видалити чат"
+msgstr "Delete chat"
+
+msgid "Поки що у вас немає чатів."
+msgstr "You don't have any chats yet."
+
+msgid "Почати новий чат"
+msgstr "Start a new chat"
+
+msgid "Усі сповіщення"
+msgstr "All notifications"
+
+msgid "Оновлення"
+msgstr "Updates"
+
+msgid "Сповіщення"
+msgstr "Notifications"
+
+msgid "Позначити як прочитане"
+msgstr "Mark as read"
+
+msgid "Перейти до чату"
+msgstr "Go to chat"
+
+msgid "У вас поки немає сповіщень."
+msgstr "You don't have any notifications yet."
+
+msgid "Список постів"
+msgstr "Posts"
+
+msgid "Публікації"
+msgstr "Posts"
+
+msgid "Пошук публікацій"
+msgstr "Search posts"
+
+msgid "Введіть пошуковий запит"
+msgstr "Enter a search term"
+
+msgid "Автор: %(username)s"
+msgstr "By %(username)s"
+
+msgid "За запитом «%(query)s» публікацій не знайдено."
+msgstr "No posts found for “%(query)s”."
+
+msgid "Поки що немає публікацій."
+msgstr "There are no posts yet."
+
+msgid "Список новин"
+msgstr "News"
+
+msgid "Новини"
+msgstr "News"
+
+msgid "Пошук новин"
+msgstr "Search news"
+
+msgid "Автор не вказаний"
+msgstr "Author not specified"
+
+msgid "За запитом «%(query)s» новин не знайдено."
+msgstr "No news found for “%(query)s”."
+
+msgid "Поки що немає новин."
+msgstr "There is no news yet."

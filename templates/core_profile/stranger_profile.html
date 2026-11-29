@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Профіль користувача" %}{% endblock %}
+{% block content %}
+  <header class="page-heading">
+    <p class="eyebrow">{% translate "Профіль користувача" %}</p>
+    <h1 class="display-title">{{ profile.user.username }}</h1>
+  </header>
+  <section class="panel panel-body stranger-profile">
+    {% if profile.avatar.name %}
+      <img src="{{ profile.avatar.url }}" alt="{% blocktrans with username=profile.user.username %}Аватар {{ username }}{% endblocktrans %}" class="profile-avatar">
+    {% else %}
+      <div class="profile-avatar profile-avatar-placeholder" aria-hidden="true">
+        <i class="bi bi-person-fill"></i>
+      </div>
+    {% endif %}
+    <div class="profile-details">
+      {% if profile.user.first_name or profile.user.last_name %}
+        <h2 class="section-title">{{ profile.user.first_name }} {{ profile.user.last_name }}</h2>
+      {% endif %}
+      <p class="muted-copy">@{{ profile.user.username }}</p>
+      {% if profile.bio %}
+        <div class="profile-bio">
+          <h2 class="section-title">{% translate "Біографія" %}</h2>
+          <p>{{ profile.bio }}</p>
+        </div>
+      {% endif %}
+      <div class="action-row profile-actions">
+        {% if is_friend %}
+          <span class="status-pill status-success"><i class="bi bi-people-fill" aria-hidden="true"></i> {% translate "Ви друзі" %}</span>
+          <a class="button-primary" href="{% url 'create-chat' profile.id %}"><i class="bi bi-chat-dots" aria-hidden="true"></i> {% translate "Почати чат" %}</a>
+        {% elif received_friend_request %}
+          <span class="status-pill status-warning">{% translate "Цей користувач надіслав вам запит у друзі" %}</span>
+          <a class="button-primary" href="{% url 'accept-friend-request' received_friend_request.id %}">{% translate "Прийняти запит" %}</a>
+          <a class="button-secondary" href="{% url 'decline-friend-request' received_friend_request.id %}">{% translate "Відхилити" %}</a>
+        {% elif sent_friend_request %}
+          <span class="status-pill">{% translate "Запит у друзі надіслано" %}</span>
+        {% else %}
+          <a class="button-primary" href="{% url 'request-for-friendship' profile.id %}"><i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "Додати в друзі" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

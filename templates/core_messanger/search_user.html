@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Пошук користувачів для чату" %}{% endblock %}
+{% block content %}
+    <header class="page-heading">
+        <p class="eyebrow">{% translate "Спільнота" %}</p>
+        <h1 class="display-title">{% translate "Знайдіть людей" %}</h1>
+        <p class="lead-copy">{% translate "Шукайте користувачів, щоб почати чат або додати їх у друзі." %}</p>
+    </header>
+    <form class="panel panel-body search-form" method="get" action="{% url 'search-user-for-chat' %}">
+        <div class="field-group">
+            <label for="q" class="field-label">{% translate "Ім'я користувача" %}</label>
+            <input type="search" class="input-control" id="q" name="q" value="{{ request.GET.q }}" placeholder="{% translate 'Введіть ім’я користувача' %}">
+        </div>
+        <button type="submit" class="button-primary"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Пошук" %}</button>
+    </form>
+
+    {% if users %}
+        <h2 class="section-title mt-8">{% translate "Результати пошуку" %}</h2>
+        <ul class="list-stack mt-4 people-list">
+            {% for user in users %}
+                <li class="list-item">
+                    <a class="person-summary" href="{% url 'profile-view' user.id %}">
+                        {% if user.avatar.name %}
+                            <img src="{{ user.avatar.url }}" alt="" class="person-avatar">
+                        {% else %}
+                            <span class="person-avatar person-avatar-placeholder"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+                        {% endif %}
+                        <span><strong>{{ user.user.username }}</strong><small>@{{ user.user.username }}</small></span>
+                    </a>
+                    <span class="action-row person-actions">
+                        {% if user.is_friend %}
+                            <span class="status-pill status-success">{% translate "Ви друзі" %}</span>
+                            <a href="{% url 'create-chat' user.id %}" class="button-primary button-small">{% translate "Почати чат" %}</a>
+                            <a href="{% url 'remove-friend' user.id %}" class="button-secondary button-small">{% translate "Видалити з друзів" %}</a>
+                        {% elif user.received_friend_request %}
+                            <span class="status-pill status-warning">{% translate "Очікує вашої відповіді" %}</span>
+                            <a href="{% url 'accept-friend-request' user.received_friend_request.id %}" class="button-primary button-small">{% translate "Прийняти" %}</a>
+                            <a href="{% url 'decline-friend-request' user.received_friend_request.id %}" class="button-secondary button-small">{% translate "Відхилити" %}</a>
+                        {% elif user.friend_request_sent %}
+                            <span class="status-pill">{% translate "Запит надіслано" %}</span>
+                        {% else %}
+                            <a href="{% url 'request-for-friendship' user.id %}" class="button-primary button-small">{% translate "Додати в друзі" %}</a>
+                        {% endif %}
+                        {% if not user.is_friend %}
+                            <a href="{% url 'create-chat' user.id %}" class="button-secondary button-small">{% translate "Написати" %}</a>
+                        {% endif %}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif request.GET.q %}
+        <p class="empty-state"><i class="bi bi-person-x" aria-hidden="true"></i>{% translate "Користувачів не знайдено." %}</p>
+    {% else %}
+        <p class="empty-state"><i class="bi bi-search" aria-hidden="true"></i>{% translate "Введіть ім’я користувача, щоб розпочати пошук." %}</p>
+    {% endif %}
+{% endblock %}

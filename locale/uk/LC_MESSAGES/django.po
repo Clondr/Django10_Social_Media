@@ -1,0 +1,641 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Профіль користувача"
+msgstr "Профіль користувача"
+
+msgid "Аватар %(username)s"
+msgstr "Аватар користувача %(username)s"
+
+msgid "Біографія"
+msgstr "Біографія"
+
+msgid "Ви друзі"
+msgstr "Ви друзі"
+
+msgid "Почати чат"
+msgstr "Почати чат"
+
+msgid "Цей користувач надіслав вам запит у друзі"
+msgstr "Цей користувач надіслав вам запит у друзі"
+
+msgid "Прийняти запит"
+msgstr "Прийняти запит"
+
+msgid "Відхилити"
+msgstr "Відхилити"
+
+msgid "Запит у друзі надіслано"
+msgstr "Запит у друзі надіслано"
+
+msgid "Додати в друзі"
+msgstr "Додати в друзі"
+
+msgid "Пошук користувачів для чату"
+msgstr "Пошук користувачів для чату"
+
+msgid "Спільнота"
+msgstr "Спільнота"
+
+msgid "Знайдіть людей"
+msgstr "Знайдіть людей"
+
+msgid "Шукайте користувачів, щоб почати чат або додати їх у друзі."
+msgstr "Шукайте користувачів, щоб почати чат або додати їх у друзі."
+
+msgid "Ім'я користувача"
+msgstr "Ім'я користувача"
+
+msgid "Введіть ім'я користувача"
+msgstr "Введіть ім'я користувача"
+
+msgid "Пошук"
+msgstr "Пошук"
+
+msgid "Результати пошуку"
+msgstr "Результати пошуку"
+
+msgid "Видалити з друзів"
+msgstr "Видалити з друзів"
+
+msgid "Очікує вашої відповіді"
+msgstr "Очікує вашої відповіді"
+
+msgid "Прийняти"
+msgstr "Прийняти"
+
+msgid "Запит надіслано"
+msgstr "Запит надіслано"
+
+msgid "Написати"
+msgstr "Написати"
+
+msgid "Користувачів не знайдено."
+msgstr "Користувачів не знайдено."
+
+msgid "Введіть ім'я користувача, щоб розпочати пошук."
+msgstr "Введіть ім'я користувача, щоб розпочати пошук."
+
+msgid "Профіль"
+msgstr "Профіль"
+
+msgid "Обліковий запис"
+msgstr "Обліковий запис"
+
+msgid "Мій профіль"
+msgstr "Мій профіль"
+
+msgid "Ви ще не додали біографію."
+msgstr "Ви ще не додали біографію."
+
+msgid "Змінити профіль"
+msgstr "Змінити профіль"
+
+msgid "Налаштування сповіщень"
+msgstr "Налаштування сповіщень"
+
+msgid "Друзі"
+msgstr "Друзі"
+
+msgid "У вас поки немає друзів."
+msgstr "У вас поки немає друзів."
+
+msgid "Редагування профілю"
+msgstr "Редагування профілю"
+
+msgid "Зберегти фото"
+msgstr "Зберегти фото"
+
+msgid "Скинути аватар"
+msgstr "Скинути аватар"
+
+msgid "Зберегти зміни"
+msgstr "Зберегти зміни"
+
+msgid "Особисті дані"
+msgstr "Особисті дані"
+
+msgid "Ім'я"
+msgstr "Ім'я"
+
+msgid "Прізвище"
+msgstr "Прізвище"
+
+msgid "Змінити налаштування"
+msgstr "Змінити налаштування"
+
+msgid "Увійти"
+msgstr "Увійти"
+
+msgid "Раді вас бачити"
+msgstr "Раді вас бачити"
+
+msgid "Пароль"
+msgstr "Пароль"
+
+msgid "Реєстрація"
+msgstr "Реєстрація"
+
+msgid "Почніть спілкування"
+msgstr "Почніть спілкування"
+
+msgid "Створити обліковий запис"
+msgstr "Створити обліковий запис"
+
+msgid "Зареєструватися"
+msgstr "Зареєструватися"
+
+msgid "Завантажити аватар"
+msgstr "Завантажити аватар"
+
+msgid "Макс. розмір: 1 МБ. Дозволені формати: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+msgstr "Макс. розмір: 1 МБ. Дозволені формати: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+
+msgid "Отримувати сповіщення про підписки"
+msgstr "Отримувати сповіщення про підписки"
+
+msgid "Отримувати сповіщення про запити на дружбу"
+msgstr "Отримувати сповіщення про запити на дружбу"
+
+msgid "Отримувати сповіщення про адміністрування"
+msgstr "Отримувати сповіщення про адміністрування"
+
+msgid "Отримувати інші сповіщення"
+msgstr "Отримувати інші сповіщення"
+
+msgid "Груповий чат"
+msgstr "Груповий чат"
+
+msgid "Чат з %(username)s"
+msgstr "Чат з %(username)s"
+
+msgid "Група"
+msgstr "Група"
+
+msgid "Особистий чат"
+msgstr "Особистий чат"
+
+msgid "Учасників: %(count)s"
+msgstr "Учасників: %(count)s"
+
+msgid "Відкрити властивості чату"
+msgstr "Відкрити властивості чату"
+
+msgid "Властивості чату"
+msgstr "Властивості чату"
+
+msgid "Закрити меню"
+msgstr "Закрити меню"
+
+msgid "Учасники"
+msgstr "Учасники"
+
+msgid "Шифрування"
+msgstr "Шифрування"
+
+msgid "Увімкнено"
+msgstr "Увімкнено"
+
+msgid "Творець"
+msgstr "Творець"
+
+msgid "Додати учасника"
+msgstr "Додати учасника"
+
+msgid "Користувач"
+msgstr "Користувач"
+
+msgid "Оберіть користувача"
+msgstr "Оберіть користувача"
+
+msgid "Немає доступних користувачів"
+msgstr "Немає доступних користувачів"
+
+msgid "Додати"
+msgstr "Додати"
+
+msgid "Переглянути профіль"
+msgstr "Переглянути профіль"
+
+msgid "Переглянути профіль %(username)s"
+msgstr "Переглянути профіль %(username)s"
+
+msgid "Видалити %(username)s"
+msgstr "Видалити %(username)s"
+
+msgid "Видалити учасника"
+msgstr "Видалити учасника"
+
+msgid "Покинути групу"
+msgstr "Покинути групу"
+
+msgid "Розшифрування..."
+msgstr "Розшифрування..."
+
+msgid "Зображення"
+msgstr "Зображення"
+
+msgid "Немає повідомлень у цьому чаті."
+msgstr "Немає повідомлень у цьому чаті."
+
+msgid "Ваше повідомлення"
+msgstr "Ваше повідомлення"
+
+msgid "Відправити"
+msgstr "Відправити"
+
+msgid "Home"
+msgstr "Головна"
+
+msgid "Profile"
+msgstr "Профіль"
+
+msgid "Chats"
+msgstr "Чати"
+
+msgid "Find people"
+msgstr "Пошук користувачів"
+
+msgid "Posts"
+msgstr "Дописи"
+
+msgid "Create a post"
+msgstr "Створити допис"
+
+msgid "Subscriptions"
+msgstr "Підписки"
+
+msgid "Recommendations"
+msgstr "Рекомендації"
+
+msgid "News"
+msgstr "Новини"
+
+msgid "Create news"
+msgstr "Створити новину"
+
+msgid "Sign in"
+msgstr "Увійти"
+
+msgid "Register"
+msgstr "Зареєструватися"
+
+msgid "Sign out"
+msgstr "Вийти"
+
+msgid "Guest"
+msgstr "Гість"
+
+msgid "Main menu"
+msgstr "Головне меню"
+
+msgid "Navigation"
+msgstr "Навігація"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Notifications"
+msgstr "Сповіщення"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Toggle theme"
+msgstr "Перемкнути тему"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Unread"
+msgstr "Непрочитані"
+
+msgid "Notifications, unread: %(count)s"
+msgstr "Сповіщення, непрочитаних: %(count)s"
+
+msgid "Post"
+msgstr "Допис"
+
+msgid "Post content"
+msgstr "Текст допису"
+
+msgid "Attachments"
+msgstr "Вкладення"
+
+msgid "Attachment"
+msgstr "Вкладення"
+
+msgid "File not added"
+msgstr "Файл не додано"
+
+msgid "Delete attachment"
+msgstr "Видалити вкладення"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Like"
+msgstr "Подобається"
+
+msgid "Dislike"
+msgstr "Не подобається"
+
+msgid "Comments"
+msgstr "Коментарі"
+
+msgid "Comment"
+msgstr "Коментар"
+
+msgid "No comments yet."
+msgstr "Поки що коментарів немає."
+
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+msgid "Edit post"
+msgstr "Редагувати допис"
+
+msgid "Delete post"
+msgstr "Видалити допис"
+
+msgid "Edit comment"
+msgstr "Редагувати коментар"
+
+msgid "Delete comment"
+msgstr "Видалити коментар"
+
+msgid "Subscribe"
+msgstr "Підписатися"
+
+msgid "Profile of author"
+msgstr "Профіль автора"
+
+msgid "Author not specified"
+msgstr "Автор не вказаний"
+
+msgid "Publication"
+msgstr "Публікація"
+
+msgid "News content"
+msgstr "Текст новини"
+
+msgid "Edit news"
+msgstr "Редагувати новину"
+
+msgid "Delete news"
+msgstr "Видалити новину"
+
+msgid "All notifications"
+msgstr "Усі сповіщення"
+
+msgid "Updates"
+msgstr "Оновлення"
+
+msgid "Mark as read"
+msgstr "Позначити як прочитане"
+
+msgid "Go to chat"
+msgstr "Перейти до чату"
+
+msgid "Remove friend"
+msgstr "Видалити з друзів"
+
+msgid "Friend request sent"
+msgstr "Запит у друзі надіслано"
+
+msgid "Awaiting your response"
+msgstr "Очікує вашої відповіді"
+
+msgid "Accept request"
+msgstr "Прийняти запит"
+
+msgid "Decline"
+msgstr "Відхилити"
+
+msgid "Add friend"
+msgstr "Додати в друзі"
+
+msgid "You are friends"
+msgstr "Ви друзі"
+
+msgid "Start a chat"
+msgstr "Почати чат"
+
+msgid "Community"
+msgstr "Спільнота"
+
+msgid "Find people to start a chat or add them as friends."
+msgstr "Знайдіть людей, щоб почати чат або додати їх у друзі."
+
+msgid "Enter a username"
+msgstr "Введіть ім'я користувача"
+
+msgid "Search results"
+msgstr "Результати пошуку"
+
+msgid "No people found."
+msgstr "Користувачів не знайдено."
+
+msgid "Enter a username to start searching."
+msgstr "Введіть ім'я користувача, щоб розпочати пошук."
+
+msgid "Account"
+msgstr "Обліковий запис"
+
+msgid "My profile"
+msgstr "Мій профіль"
+
+msgid "You haven't added a bio yet."
+msgstr "Ви ще не додали біографію."
+
+msgid "Edit profile"
+msgstr "Редагувати профіль"
+
+msgid "Save photo"
+msgstr "Зберегти фото"
+
+msgid "Reset avatar"
+msgstr "Скинути аватар"
+
+msgid "Personal details"
+msgstr "Особисті дані"
+
+msgid "First name"
+msgstr "Ім'я"
+
+msgid "Last name"
+msgstr "Прізвище"
+
+msgid "Change settings"
+msgstr "Змінити налаштування"
+
+msgid "Welcome back"
+msgstr "Раді вас бачити"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Sign up"
+msgstr "Реєстрація"
+
+msgid "Join the conversation"
+msgstr "Приєднуйтесь до спілкування"
+
+msgid "Create an account"
+msgstr "Створити обліковий запис"
+
+msgid "Create account"
+msgstr "Створити обліковий запис"
+
+msgid "Upload an avatar"
+msgstr "Завантажити аватар"
+
+msgid "Max size: 1 MB. Allowed formats: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+msgstr "Макс. розмір: 1 МБ. Дозволені формати: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+
+msgid "Receive subscription notifications"
+msgstr "Отримувати сповіщення про підписки"
+
+msgid "Receive friend request notifications"
+msgstr "Отримувати сповіщення про запити на дружбу"
+
+msgid "Receive administration notifications"
+msgstr "Отримувати сповіщення про адміністрування"
+
+msgid "Receive other notifications"
+msgstr "Отримувати інші сповіщення"
+
+msgid "Group chat"
+msgstr "Груповий чат"
+
+msgid "Chat with %(username)s"
+msgstr "Чат з %(username)s"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Direct message"
+msgstr "Особистий чат"
+
+msgid "Participants: %(count)s"
+msgstr "Учасників: %(count)s"
+
+msgid "Open chat details"
+msgstr "Відкрити деталі чату"
+
+msgid "Chat details"
+msgstr "Деталі чату"
+
+msgid "Close menu"
+msgstr "Закрити меню"
+
+msgid "Creator"
+msgstr "Творець"
+
+msgid "Add participant"
+msgstr "Додати учасника"
+
+msgid "User"
+msgstr "Користувач"
+
+msgid "Choose a user"
+msgstr "Оберіть користувача"
+
+msgid "No users available"
+msgstr "Немає доступних користувачів"
+
+msgid "View profile"
+msgstr "Переглянути профіль"
+
+msgid "View %(username)s's profile"
+msgstr "Переглянути профіль %(username)s"
+
+msgid "Remove %(username)s"
+msgstr "Видалити %(username)s"
+
+msgid "Remove participant"
+msgstr "Видалити учасника"
+
+msgid "Leave group"
+msgstr "Покинути групу"
+
+msgid "Decrypting..."
+msgstr "Розшифрування..."
+
+msgid "Image"
+msgstr "Зображення"
+
+msgid "There are no messages in this chat yet."
+msgstr "Поки що немає повідомлень у цьому чаті."
+
+msgid "Your message"
+msgstr "Ваше повідомлення"
+
+msgid "Send"
+msgstr "Відправити"
+
+msgid "Messaging"
+msgstr "Спілкування"
+
+msgid "Your chats"
+msgstr "Ваші чати"
+
+msgid "Group · %(count)s participants"
+msgstr "Група · %(count)s учасників"
+
+msgid "Chat #%(id)s"
+msgstr "Чат № %(id)s"
+
+msgid "Delete chat"
+msgstr "Видалити чат"
+
+msgid "You don't have any chats yet."
+msgstr "Поки що у вас немає чатів."
+
+msgid "Start a new chat"
+msgstr "Почати новий чат"
+
+msgid "You don't have any notifications yet."
+msgstr "У вас поки немає сповіщень."
+
+msgid "Search posts"
+msgstr "Пошук дописів"
+
+msgid "Enter a search term"
+msgstr "Введіть пошуковий запит"
+
+msgid "By %(username)s"
+msgstr "Від %(username)s"
+
+msgid "No posts found for \"%(query)s\"."
+msgstr "Дописів за запитом \"%(query)s\" не знайдено."
+
+msgid "There are no posts yet."
+msgstr "Поки що немає дописів."
+
+msgid "Search news"
+msgstr "Пошук новин"
+
+msgid "No news found for \"%(query)s\"."
+msgstr "Новин за запитом \"%(query)s\" не знайдено."
+
+msgid "There is no news yet."
+msgstr "Поки що немає новин."
+
+msgid "Edit message"
+msgstr "Редагувати повідомлення"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Search users for chat"
+msgstr "Пошук користувачів для чату"
+
+msgid "Search"
+msgstr "Пошук"

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Змінити налаштування" %}{% endblock %}
+{% block content %}
+  <div class="page-heading"><p class="eyebrow">{% translate "Обліковий запис" %}</p><h1 class="display-title">{% translate "Налаштування сповіщень" %}</h1></div>
+  <section class="panel panel-body">
+    <form class="form-stack" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="button-primary">{% translate "Зберегти зміни" %}</button>
+    </form>
+  </section>
+{% endblock %}

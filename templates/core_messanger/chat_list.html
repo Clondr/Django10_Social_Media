@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Список чатів" %}{% endblock %}
+
+{% block content %}
+    <header class="page-heading">
+        <p class="eyebrow">{% translate "Спілкування" %}</p>
+        <h1 class="display-title">{% translate "Ваші чати" %}</h1>
+    </header>
+    <ul class="list-stack mt-6">
+        {% for chat in chats %}
+        <li class="list-item chat-list-item">
+            {% if chat.participant_count > 2 %}
+            <div class="chat-list-meta">
+                <strong>{% translate "Група" %}</strong>
+                <div class="muted-copy">
+                    {% for participant in chat.group_participants %}{{ participant.user.username }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <img src="{{ chat.other_participant.avatar.url }}" alt="Аватар {{ chat.other_participant.user.username }}" class="h-14 w-14 rounded-full object-cover">
+            {% endif %}
+            <a class="button-primary button-small" href="{% url 'chat-view' chat.id %}">
+            {% if chat.participant_count > 2 %}{% blocktrans with count=chat.participant_count %}Група · {{ count }} учасників{% endblocktrans %}{% else %}{{ chat.other_participant.user.username }}{% endif %}
+            </a> 
+            <p class="muted-copy">{% blocktrans with id=chat.id %}Чат № {{ id }}{% endblocktrans %}</p>
+            <p class="muted-copy">{% blocktrans with count=chat.participant_count %}Учасників: {{ count }}{% endblocktrans %}</p>
+            <form method="post" action="{% url 'delete-chat' chat.id %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="button-danger button-small">{% translate "Видалити чат" %}</button>
+            </form>
+        </li>
+        {% empty %}
+        <li class="list-item empty-state">{% translate "Поки що у вас немає чатів." %}</li>
+        <li><a href="{% url 'search-user-for-chat' %}" class="button-primary mt-4 inline-flex">{% translate "Почати новий чат" %}</a></li>
+        {% endfor %}
+    </ul>
+    {% endblock %}

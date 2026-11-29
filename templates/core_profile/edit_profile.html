@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Редагування профілю" %}{% endblock %}
+{% block content %}
+  <header class="page-heading"><p class="eyebrow">{% translate "Обліковий запис" %}</p><h1 class="display-title">{% translate "Змінити профіль" %}</h1></header>
+  <form class="panel panel-body form-stack" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="action-row">
+      <button class="button-primary" type="submit">{% translate "Зберегти фото" %}</button>
+      <button class="button-secondary" type="submit" name="reset_avatar" value="1">{% translate "Скинути аватар" %}</button>
+    </div>
+  </form>
+    <h2 class="section-title mt-8">{% translate "Біографія" %}</h2>
+    <form class="panel panel-body form-stack" method="post">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="bio" class="field-label">{% translate "Біографія" %}</label>
+          <textarea class="input-control" id="bio" name="bio" rows="3">{{ profile.bio }}</textarea>
+        </div>
+        <button class="button-primary" type="submit">{% translate "Зберегти зміни" %}</button>
+    </form>
+    <h2 class="section-title mt-8">{% translate "Особисті дані" %}</h2>
+    <form class="panel panel-body form-stack" method="post">
+        {% csrf_token %}
+        <div class="field-group">
+          <label for="first_name" class="field-label">{% translate "Ім'я" %}</label>
+          <input class="input-control" type="text" id="first_name" name="first_name" value="{{ request.user.first_name }}">
+        </div>
+        <div class="field-group">
+          <label for="last_name" class="field-label">{% translate "Прізвище" %}</label>
+          <input class="input-control" type="text" id="last_name" name="last_name" value="{{ request.user.last_name }}">
+        </div>
+        <button class="button-primary" type="submit">{% translate "Зберегти зміни" %}</button>
+    </form>
+{% endblock %}
