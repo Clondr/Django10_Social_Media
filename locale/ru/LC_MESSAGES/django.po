@@ -1,329 +1,1030 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 15:34+0000\n"
 "Language: ru\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Профіль користувача"
-msgstr "Профиль пользователя"
+#: core/settings.py:134
+msgid "Русский"
+msgstr "Русский"
 
-msgid "Аватар %(username)s"
-msgstr "Аватар пользователя %(username)s"
+#: core/settings.py:135
+msgid "English"
+msgstr "Английский"
 
-msgid "Біографія"
-msgstr "О себе"
+#: core/settings.py:136
+msgid "Українська"
+msgstr "Украинский"
 
-msgid "Ви друзі"
-msgstr "Вы друзья"
+#: core_posts/forms.py:10 core_posts/forms.py:32
+#: templates/core_posts/post_form_fields.html:3
+#: templates/news/post_form_fields.html:3
+msgid "Title"
+msgstr "Заголовок"
 
-msgid "Почати чат"
-msgstr "Начать чат"
+#: core_posts/forms.py:14
+msgid "Content"
+msgstr "Содержание"
 
-msgid "Цей користувач надіслав вам запит у друзі"
-msgstr "Этот пользователь отправил вам запрос в друзья"
+#: core_posts/forms.py:18 templates/news/post_form_fields.html:9
+msgid "Describe the news..."
+msgstr "Опишите новость..."
 
-msgid "Прийняти запит"
-msgstr "Принять запрос"
+#: core_posts/forms.py:22 core_posts/forms.py:50
+#: templates/core_posts/post_detail.html:44
+#: templates/core_posts/post_form_fields.html:13
+#: templates/core_posts/ribbon.html:40 templates/news/news_detail.html:46
+#: templates/news/post_form_fields.html:13
+msgid "Attachment"
+msgstr "Вложение"
 
-msgid "Відхилити"
-msgstr "Отклонить"
+#: core_posts/forms.py:33
+msgid "Briefly describe what this post is about."
+msgstr "Кратко опишите, о чем этот пост."
 
-msgid "Запит у друзі надіслано"
-msgstr "Запрос в друзья отправлен"
+#: core_posts/forms.py:36
+msgid "For example: My travel notes"
+msgstr "Например: Мои заметки о путешествии"
 
-msgid "Додати в друзі"
-msgstr "Добавить в друзья"
+#: core_posts/forms.py:41
+msgid "Post text"
+msgstr "Текст поста"
 
-msgid "Пошук користувачів для чату"
-msgstr "Поиск пользователей для чата"
+#: core_posts/forms.py:42
+msgid "Share your thoughts, story, or useful information."
+msgstr "Поделитесь мыслями, историей или полезной информацией."
 
-msgid "Спільнота"
-msgstr "Сообщество"
+#: core_posts/forms.py:45
+msgid "Write something you want to share..."
+msgstr "Напишите что-то, чем хотите поделиться..."
 
-msgid "Знайдіть людей"
-msgstr "Найдите людей"
+#: core_posts/forms.py:52 templates/news/post_form_fields.html:20
+msgid ""
+"Optional. Images — up to 1 MB, other files — up to 100 MB. Video — up to 10 "
+"GB. Supported formats: images, video, audio, documents."
+msgstr ""
+"Необязательно. Изображения — до 1 МБ, другие файлы — до 100 МБ. Видео — до "
+"10 ГБ. Поддерживаемые форматы: изображения, видео, аудио, документы."
 
-msgid "Шукайте користувачів, щоб почати чат або додати їх у друзі."
-msgstr "Найдите пользователей, чтобы начать чат или добавить их в друзья."
+#: core_posts/forms.py:64
+msgid "Comment"
+msgstr "Комментарий"
 
-msgid "Ім'я користувача"
-msgstr "Имя пользователя"
+#: core_posts/forms.py:66
+msgid "Share your thoughts or questions."
+msgstr "Поделитесь мыслями или вопросами."
 
-msgid "Введіть ім’я користувача"
-msgstr "Введите имя пользователя"
+#: core_posts/forms.py:69
+msgid "Write a comment..."
+msgstr "Напишите комментарий..."
 
-msgid "Пошук"
-msgstr "Поиск"
+#: core_posts/views.py:87
+#, python-brace-format
+msgid "Your post \"{post.title}\" was deleted by an administrator."
+msgstr "Ваш пост \"{post.title}\" был удален администратором."
 
-msgid "Результати пошуку"
-msgstr "Результаты поиска"
+#: core_posts/views.py:109
+#, python-brace-format
+msgid "An administrator deleted an attachment from your post \"{post.title}\"."
+msgstr "Администратор удалил вложение из вашего поста \"{post.title}\"."
 
-msgid "Видалити з друзів"
-msgstr "Удалить из друзей"
+#: core_posts/views.py:153
+msgid "You have already commented on this post."
+msgstr "Вы уже комментировали этот пост."
 
-msgid "Очікує вашої відповіді"
-msgstr "Ожидает вашего ответа"
+#: core_posts/views.py:187
+#, python-brace-format
+msgid "Your comment on post \"{post.title}\" was deleted by an administrator."
+msgstr "Ваш комментарий к посту \"{post.title}\" был удален администратором."
 
-msgid "Прийняти"
-msgstr "Принять"
+#: core_posts/views.py:234
+msgid "Invalid reaction type."
+msgstr "Неверный тип реакции."
 
-msgid "Запит надіслано"
-msgstr "Запрос отправлен"
+#: core_posts/views.py:289 core_posts/views.py:308 core_posts/views.py:327
+msgid "POST required."
+msgstr "Требуется POST запрос."
 
-msgid "Написати"
-msgstr "Написать"
+#: core_posts/views.py:297
+msgid "You cannot follow yourself."
+msgstr "Вы не можете подписаться на себя."
 
-msgid "Користувачів не знайдено."
-msgstr "Пользователи не найдены."
+#: core_posts/views.py:300
+msgid "You are already following this user."
+msgstr "Вы уже подписаны на этого пользователя."
 
-msgid "Введіть ім’я користувача, щоб розпочати пошук."
-msgstr "Введите имя пользователя, чтобы начать поиск."
+#: core_posts/views.py:304
+#, python-brace-format
+msgid "{request.user.username} subscribed to you."
+msgstr "{request.user.username} подписался на вас."
 
-msgid "Профіль"
-msgstr "Профиль"
+#: core_posts/views.py:307
+#, python-brace-format
+msgid "You are now following {user_to_follow.username}."
+msgstr "Вы теперь подписаны на {user_to_follow.username}."
 
-msgid "Обліковий запис"
-msgstr "Учетная запись"
+#: core_posts/views.py:324
+#, python-brace-format
+msgid "You have unsubscribed from {user_to_unfollow.username}."
+msgstr "Вы отписались от {user_to_unfollow.username}."
 
-msgid "Мій профіль"
-msgstr "Мой профиль"
+#: core_posts/views.py:326
+msgid "You are not following this user."
+msgstr "Вы не подписаны на этого пользователя."
 
-msgid "Ви ще не додали біографію."
-msgstr "Вы еще не добавили информацию о себе."
+#: core_profile/forms.py:12
+msgid ""
+"Макс. розмір: 1 МБ. Дозволені формати: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
+msgstr ""
+"Макс. размер: 1 МБ. Допустимые форматы: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
 
-msgid "Змінити профіль"
-msgstr "Редактировать профиль"
-
-msgid "Налаштування сповіщень"
-msgstr "Настройки уведомлений"
-
-msgid "Друзі"
-msgstr "Друзья"
-
-msgid "У вас поки немає друзів."
-msgstr "У вас пока нет друзей."
-
-msgid "Редагування профілю"
-msgstr "Редактирование профиля"
-
-msgid "Зберегти фото"
-msgstr "Сохранить фото"
-
-msgid "Скинути аватар"
-msgstr "Сбросить аватар"
-
-msgid "Зберегти зміни"
-msgstr "Сохранить изменения"
-
-msgid "Особисті дані"
-msgstr "Личные данные"
-
-msgid "Ім'я"
-msgstr "Имя"
-
-msgid "Прізвище"
-msgstr "Фамилия"
-
-msgid "Змінити налаштування"
-msgstr "Изменить настройки"
-
-msgid "Увійти"
-msgstr "Войти"
-
-msgid "Раді вас бачити"
-msgstr "Рады вас видеть"
-
-msgid "Пароль"
-msgstr "Пароль"
-
-msgid "Реєстрація"
-msgstr "Регистрация"
-
-msgid "Почніть спілкування"
-msgstr "Начните общение"
-
-msgid "Створити обліковий запис"
-msgstr "Создать учетную запись"
-
-msgid "Зареєструватися"
-msgstr "Зарегистрироваться"
-
+#: core_profile/forms.py:17
 msgid "Завантажити аватар"
 msgstr "Загрузить аватар"
 
-msgid "Макс. розмір: 1 МБ. Дозволені формати: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
-msgstr "Макс. размер: 1 МБ. Допустимые форматы: PNG, JPG, GIF, WebP, BMP, SVG, ICO."
-
+#: core_profile/forms.py:44
 msgid "Отримувати сповіщення про підписки"
 msgstr "Получать уведомления о подписках"
 
+#: core_profile/forms.py:45
 msgid "Отримувати сповіщення про запити на дружбу"
 msgstr "Получать уведомления о запросах в друзья"
 
+#: core_profile/forms.py:46
 msgid "Отримувати сповіщення про адміністрування"
 msgstr "Получать уведомления об администрировании"
 
+#: core_profile/forms.py:47
 msgid "Отримувати інші сповіщення"
 msgstr "Получать другие уведомления"
 
-msgid "Груповий чат"
-msgstr "Групповой чат"
+#: templates/auth_system/login.html:4 templates/auth_system/login.html:11
+#: templates/auth_system/login.html:22
+msgid "Увійти"
+msgstr "Войти"
 
-msgid "Чат з %(username)s"
-msgstr "Чат с %(username)s"
+#: templates/auth_system/login.html:10
+msgid "Раді вас бачити"
+msgstr "Рады вас видеть"
 
-msgid "Група"
-msgstr "Группа"
+#: templates/auth_system/login.html:15
+#: templates/core_messanger/search_user.html:12
+msgid "Ім'я користувача"
+msgstr "Имя пользователя"
 
-msgid "Особистий чат"
-msgstr "Личный чат"
+#: templates/auth_system/login.html:19
+msgid "Пароль"
+msgstr "Пароль"
 
-msgid "Учасників: %(count)s"
-msgstr "Участников: %(count)s"
+#: templates/auth_system/register.html:4
+msgid "Реєстрація"
+msgstr "Регистрация"
 
-msgid "Відкрити властивості чату"
-msgstr "Открыть настройки чата"
+#: templates/auth_system/register.html:8
+msgid "Почніть спілкування"
+msgstr "Начните общение"
 
-msgid "Властивості чату"
-msgstr "Настройки чата"
+#: templates/auth_system/register.html:9
+msgid "Створити обліковий запис"
+msgstr "Создать учетную запись"
 
-msgid "Закрити меню"
-msgstr "Закрыть меню"
+#: templates/auth_system/register.html:13
+msgid "Зареєструватися"
+msgstr "Зарегистрироваться"
 
-msgid "Учасники"
-msgstr "Участники"
-
-msgid "Шифрування"
-msgstr "Шифрование"
-
-msgid "Увімкнено"
-msgstr "Включено"
-
-msgid "Творець"
-msgstr "Создатель"
-
-msgid "Додати учасника"
-msgstr "Добавить участника"
-
-msgid "Користувач"
-msgstr "Пользователь"
-
-msgid "Оберіть користувача"
-msgstr "Выберите пользователя"
-
-msgid "Немає доступних користувачів"
-msgstr "Нет доступных пользователей"
-
-msgid "Додати"
-msgstr "Добавить"
-
-msgid "Переглянути профіль"
-msgstr "Посмотреть профиль"
-
-msgid "Переглянути профіль %(username)s"
-msgstr "Посмотреть профиль пользователя %(username)s"
-
-msgid "Видалити %(username)s"
-msgstr "Удалить %(username)s"
-
-msgid "Видалити учасника"
-msgstr "Удалить участника"
-
-msgid "Покинути групу"
-msgstr "Покинуть группу"
-
-msgid "Розшифрування..."
-msgstr "Расшифровка..."
-
-msgid "Зображення"
-msgstr "Изображение"
-
-msgid "Немає повідомлень у цьому чаті."
-msgstr "В этом чате пока нет сообщений."
-
-msgid "Ваше повідомлення"
-msgstr "Ваше сообщение"
-
-msgid "Відправити"
-msgstr "Отправить"
-
-msgid "Список чатів"
-msgstr "Список чатов"
-
-msgid "Спілкування"
-msgstr "Общение"
-
-msgid "Ваші чати"
-msgstr "Ваши чаты"
-
-msgid "Група · %(count)s учасників"
-msgstr "Группа · участников: %(count)s"
-
-msgid "Чат № %(id)s"
-msgstr "Чат № %(id)s"
-
-msgid "Видалити чат"
-msgstr "Удалить чат"
-
-msgid "Поки що у вас немає чатів."
-msgstr "У вас пока нет чатов."
-
-msgid "Почати новий чат"
-msgstr "Начать новый чат"
-
+#: templates/core_messanger/all_notices.html:3
 msgid "Усі сповіщення"
 msgstr "Все уведомления"
 
+#: templates/core_messanger/all_notices.html:6
 msgid "Оновлення"
 msgstr "Обновления"
 
+#: templates/core_messanger/all_notices.html:7
 msgid "Сповіщення"
 msgstr "Уведомления"
 
+#: templates/core_messanger/all_notices.html:14
+#: templates/core_messanger/search_user.html:38
+msgid "Прийняти"
+msgstr "Принять"
+
+#: templates/core_messanger/all_notices.html:15
+#: templates/core_messanger/search_user.html:39
+#: templates/core_profile/stranger_profile.html:35
+msgid "Відхилити"
+msgstr "Отклонить"
+
+#: templates/core_messanger/all_notices.html:19
 msgid "Позначити як прочитане"
 msgstr "Отметить как прочитанное"
 
+#: templates/core_messanger/all_notices.html:23
+#, fuzzy
+#| msgid "Видалити чат"
+msgid "Видалити"
+msgstr "Удалить чат"
+
+#: templates/core_messanger/all_notices.html:27
+#: templates/core_messanger/chat_view.html:72
+msgid "Переглянути профіль"
+msgstr "Посмотреть профиль"
+
+#: templates/core_messanger/all_notices.html:28
 msgid "Перейти до чату"
 msgstr "Перейти в чат"
 
+#: templates/core_messanger/all_notices.html:33
 msgid "У вас поки немає сповіщень."
 msgstr "У вас пока нет уведомлений."
 
-msgid "Список постів"
-msgstr "Список публикаций"
+#: templates/core_messanger/chat_list.html:3
+msgid "Список чатів"
+msgstr "Список чатов"
 
-msgid "Публікації"
+#: templates/core_messanger/chat_list.html:7
+msgid "Спілкування"
+msgstr "Общение"
+
+#: templates/core_messanger/chat_list.html:8
+msgid "Ваші чати"
+msgstr "Ваши чаты"
+
+#: templates/core_messanger/chat_list.html:15
+#: templates/core_messanger/chat_view.html:9
+msgid "Група"
+msgstr "Группа"
+
+#: templates/core_messanger/chat_list.html:24
+#, python-format
+msgid "Група · %(count)s учасників"
+msgstr "Группа · участников: %(count)s"
+
+#: templates/core_messanger/chat_list.html:26
+#, python-format
+msgid "Чат № %(id)s"
+msgstr "Чат № %(id)s"
+
+#: templates/core_messanger/chat_list.html:27
+#: templates/core_messanger/chat_view.html:11
+#, python-format
+msgid "Учасників: %(count)s"
+msgstr "Участников: %(count)s"
+
+#: templates/core_messanger/chat_list.html:30
+msgid "Видалити чат"
+msgstr "Удалить чат"
+
+#: templates/core_messanger/chat_list.html:34
+msgid "Поки що у вас немає чатів."
+msgstr "У вас пока нет чатов."
+
+#: templates/core_messanger/chat_list.html:35
+msgid "Почати новий чат"
+msgstr "Начать новый чат"
+
+#: templates/core_messanger/chat_view.html:4
+#: templates/core_messanger/chat_view.html:10
+msgid "Груповий чат"
+msgstr "Групповой чат"
+
+#: templates/core_messanger/chat_view.html:4
+#: templates/core_messanger/chat_view.html:10
+#, python-format
+msgid "Чат з %(username)s"
+msgstr "Чат с %(username)s"
+
+#: templates/core_messanger/chat_view.html:9
+msgid "Особистий чат"
+msgstr "Личный чат"
+
+#: templates/core_messanger/chat_view.html:17
+msgid "Відкрити властивості чату"
+msgstr "Открыть настройки чата"
+
+#: templates/core_messanger/chat_view.html:17
+#: templates/core_messanger/chat_view.html:27
+msgid "Властивості чату"
+msgstr "Настройки чата"
+
+#: templates/core_messanger/chat_view.html:26
+#, fuzzy
+#| msgid "Спілкування"
+msgid "Налаштування"
+msgstr "Общение"
+
+#: templates/core_messanger/chat_view.html:29
+msgid "Закрити меню"
+msgstr "Закрыть меню"
+
+#: templates/core_messanger/chat_view.html:35
+#: templates/core_messanger/chat_view.html:63
+msgid "Учасники"
+msgstr "Участники"
+
+#: templates/core_messanger/chat_view.html:36
+msgid "Шифрування"
+msgstr "Шифрование"
+
+#: templates/core_messanger/chat_view.html:36
+msgid "Увімкнено"
+msgstr "Включено"
+
+#: templates/core_messanger/chat_view.html:37
+#: templates/core_messanger/chat_view.html:68
+msgid "Творець"
+msgstr "Создатель"
+
+#: templates/core_messanger/chat_view.html:42
+msgid "Додати учасника"
+msgstr "Добавить участника"
+
+#: templates/core_messanger/chat_view.html:46
+msgid "Користувач"
+msgstr "Пользователь"
+
+#: templates/core_messanger/chat_view.html:48
+msgid "Оберіть користувача"
+msgstr "Выберите пользователя"
+
+#: templates/core_messanger/chat_view.html:52
+msgid "Немає доступних користувачів"
+msgstr "Нет доступных пользователей"
+
+#: templates/core_messanger/chat_view.html:56
+msgid "Додати"
+msgstr "Добавить"
+
+#: templates/core_messanger/chat_view.html:72
+#, python-format
+msgid "Переглянути профіль %(username)s"
+msgstr "Посмотреть профиль пользователя %(username)s"
+
+#: templates/core_messanger/chat_view.html:75
+#, python-format
+msgid "Видалити %(username)s"
+msgstr "Удалить %(username)s"
+
+#: templates/core_messanger/chat_view.html:75
+msgid "Видалити учасника"
+msgstr "Удалить участника"
+
+#: templates/core_messanger/chat_view.html:90
+msgid "Покинути групу"
+msgstr "Покинуть группу"
+
+#: templates/core_messanger/chat_view.html:102
+#: templates/core_profile/profile.html:9
+#: templates/core_profile/stranger_profile.html:11
+#: templates/news/news_list.html:23
+#, python-format
+msgid "Аватар %(username)s"
+msgstr "Аватар пользователя %(username)s"
+
+#: templates/core_messanger/chat_view.html:111
+msgid "Розшифрування..."
+msgstr "Расшифровка..."
+
+#: templates/core_messanger/chat_view.html:118
+msgid "Зображення"
+msgstr "Изображение"
+
+#: templates/core_messanger/chat_view.html:137
+msgid "Немає повідомлень у цьому чаті."
+msgstr "В этом чате пока нет сообщений."
+
+#: templates/core_messanger/chat_view.html:147
+msgid "Ваше повідомлення"
+msgstr "Ваше сообщение"
+
+#: templates/core_messanger/chat_view.html:162
+msgid "Відправити"
+msgstr "Отправить"
+
+#: templates/core_messanger/search_user.html:3
+msgid "Пошук користувачів для чату"
+msgstr "Поиск пользователей для чата"
+
+#: templates/core_messanger/search_user.html:6
+msgid "Спільнота"
+msgstr "Сообщество"
+
+#: templates/core_messanger/search_user.html:7
+msgid "Знайдіть людей"
+msgstr "Найдите людей"
+
+#: templates/core_messanger/search_user.html:8
+msgid "Шукайте користувачів, щоб почати чат або додати їх у друзі."
+msgstr "Найдите пользователей, чтобы начать чат или добавить их в друзья."
+
+#: templates/core_messanger/search_user.html:13
+msgid "Введіть ім’я користувача"
+msgstr "Введите имя пользователя"
+
+#: templates/core_messanger/search_user.html:15
+msgid "Пошук"
+msgstr "Поиск"
+
+#: templates/core_messanger/search_user.html:19
+msgid "Результати пошуку"
+msgstr "Результаты поиска"
+
+#: templates/core_messanger/search_user.html:33
+#: templates/core_profile/stranger_profile.html:30
+msgid "Ви друзі"
+msgstr "Вы друзья"
+
+#: templates/core_messanger/search_user.html:34
+#: templates/core_profile/stranger_profile.html:31
+msgid "Почати чат"
+msgstr "Начать чат"
+
+#: templates/core_messanger/search_user.html:35
+#: templates/core_profile/profile.html:40
+msgid "Видалити з друзів"
+msgstr "Удалить из друзей"
+
+#: templates/core_messanger/search_user.html:37
+msgid "Очікує вашої відповіді"
+msgstr "Ожидает вашего ответа"
+
+#: templates/core_messanger/search_user.html:41
+msgid "Запит надіслано"
+msgstr "Запрос отправлен"
+
+#: templates/core_messanger/search_user.html:43
+#: templates/core_profile/stranger_profile.html:39
+msgid "Додати в друзі"
+msgstr "Добавить в друзья"
+
+#: templates/core_messanger/search_user.html:46
+#: templates/core_profile/profile.html:39
+msgid "Написати"
+msgstr "Написать"
+
+#: templates/core_messanger/search_user.html:53
+msgid "Користувачів не знайдено."
+msgstr "Пользователи не найдены."
+
+#: templates/core_messanger/search_user.html:55
+msgid "Введіть ім’я користувача, щоб розпочати пошук."
+msgstr "Введите имя пользователя, чтобы начать поиск."
+
+#: templates/core_posts/all_subscriptions.html:3
+#: templates/core_posts/all_subscriptions.html:6
+msgid "My subscriptions"
+msgstr "Мои подписки"
+
+#: templates/core_posts/all_subscriptions.html:14
+#: templates/core_posts/post_detail.html:21
+#: templates/core_posts/post_detail.html:101
+#: templates/core_posts/post_list.html:23 templates/core_posts/ribbon.html:17
+#: templates/news/news_detail.html:22
+#, python-format
+msgid "Avatar of %(username)s"
+msgstr "Аватар пользователя %(username)s"
+
+#: templates/core_posts/all_subscriptions.html:19
+msgid "Subscribed to:"
+msgstr "Подписан на:"
+
+#: templates/core_posts/all_subscriptions.html:20
+msgid "Subscription date:"
+msgstr "Дата подписки:"
+
+#: templates/core_posts/all_subscriptions.html:24
+msgid "User profile"
+msgstr "Профиль пользователя"
+
+#: templates/core_posts/all_subscriptions.html:27
+msgid "Unsubscribe"
+msgstr "Отписаться"
+
+#: templates/core_posts/all_subscriptions.html:34
+msgid "You are not subscribed to any users yet."
+msgstr "Вы пока не подписаны ни на одного пользователя."
+
+#: templates/core_posts/confirm_delete.html:3
+#: templates/core_posts/confirm_delete.html:6
+#: templates/core_posts/confirm_delete_comment.html:6
+#: templates/news/confirm_delete_news.html:3
+#: templates/news/confirm_delete_news.html:6
+msgid "Confirm deletion"
+msgstr "Подтвердить удаление"
+
+#: templates/core_posts/confirm_delete.html:7
+#, python-format
+msgid "Are you sure you want to delete post \"%(title)s\"?"
+msgstr "Вы уверены, что хотите удалить пост \"%(title)s\"?"
+
+#: templates/core_posts/confirm_delete.html:10
+#: templates/core_posts/confirm_delete_comment.html:10
+#: templates/news/confirm_delete_news.html:10
+msgid "Yes, delete"
+msgstr "Да, удалить"
+
+#: templates/core_posts/confirm_delete.html:11
+#: templates/core_posts/confirm_delete_comment.html:11
+#: templates/news/confirm_delete_news.html:11
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/core_posts/confirm_delete_comment.html:3
+msgid "Confirm comment deletion"
+msgstr "Подтвердить удаление комментария"
+
+#: templates/core_posts/confirm_delete_comment.html:7
+#, python-format
+msgid "Are you sure you want to delete comment \"%(content)s\"?"
+msgstr "Вы уверены, что хотите удалить комментарий \"%(content)s\"?"
+
+#: templates/core_posts/create_comment.html:3
+msgid "Create new comment"
+msgstr "Создать новый комментарий"
+
+#: templates/core_posts/create_comment.html:8
+#: templates/core_posts/edit_comment.html:8
+msgid "Post discussion"
+msgstr "Обсуждение поста"
+
+#: templates/core_posts/create_comment.html:9
+msgid "Add a comment"
+msgstr "Добавить комментарий"
+
+#: templates/core_posts/create_comment.html:10
+msgid "Share your opinion or ask the author a question."
+msgstr "Поделитесь мнением или задайте вопрос автору."
+
+#: templates/core_posts/create_comment.html:25
+#: templates/core_posts/edit_comment.html:22
+msgid "Be polite"
+msgstr "Будьте вежливы"
+
+#: templates/core_posts/create_comment.html:30
+#: templates/core_posts/edit_comment.html:27
+#: templates/core_posts/edit_post.html:12
+msgid "Back to post"
+msgstr "Вернуться к посту"
+
+#: templates/core_posts/create_comment.html:32
+#: templates/core_posts/post_detail.html:74
+msgid "Add comment"
+msgstr "Добавить комментарий"
+
+#: templates/core_posts/create_post.html:3
+msgid "Create new post"
+msgstr "Создать новый пост"
+
+#: templates/core_posts/create_post.html:8 templates/news/create_news.html:8
+msgid "New publication"
+msgstr "Новая публикация"
+
+#: templates/core_posts/create_post.html:9
+msgid "Create a post"
+msgstr "Создать пост"
+
+#: templates/core_posts/create_post.html:10
+msgid "Tell us what inspires you, and add a file if it complements the story."
+msgstr ""
+"Расскажите, что вас вдохновляет, и добавьте файл, если он дополняет историю."
+
+#: templates/core_posts/create_post.html:12
+msgid "Back to posts"
+msgstr "Вернуться к постам"
+
+#: templates/core_posts/create_post.html:18
+msgid "The post will be published under your name."
+msgstr "Пост будет опубликован от вашего имени."
+
+#: templates/core_posts/create_post.html:19 templates/news/create_news.html:19
+msgid "Publish"
+msgstr "Опубликовать"
+
+#: templates/core_posts/edit_comment.html:3
+#: templates/core_posts/edit_comment.html:9
+msgid "Edit comment"
+msgstr "Редактировать комментарий"
+
+#: templates/core_posts/edit_comment.html:10
+msgid "Update the comment text and save changes."
+msgstr "Обновите текст комментария и сохраните изменения."
+
+#: templates/core_posts/edit_comment.html:28
+#: templates/core_posts/edit_post.html:19 templates/news/edit_news.html:19
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+#: templates/core_posts/edit_post.html:3
+msgid "Editing"
+msgstr "Редактирование"
+
+#: templates/core_posts/edit_post.html:8
+msgid "Editing publication"
+msgstr "Редактирование публикации"
+
+#: templates/core_posts/edit_post.html:9
+msgid "Update post"
+msgstr "Обновить пост"
+
+#: templates/core_posts/edit_post.html:10
+msgid "Make changes to keep the post up to date."
+msgstr "Внесите изменения, чтобы пост оставался актуальным."
+
+#: templates/core_posts/edit_post.html:18 templates/news/edit_news.html:18
+msgid "Changes will be saved immediately."
+msgstr "Изменения будут сохранены немедленно."
+
+#: templates/core_posts/post_detail.html:10 templates/core_posts/ribbon.html:11
+#: templates/news/news_detail.html:10
+msgid "Publication"
+msgstr "Публикация"
+
+#: templates/core_posts/post_detail.html:14 templates/core_posts/ribbon.html:14
+#: templates/news/news_detail.html:15
+msgid "Author profile"
+msgstr "Профиль автора"
+
+#: templates/core_posts/post_detail.html:17 templates/news/news_detail.html:18
+msgid "Subscribe"
+msgstr "Подписаться"
+
+#: templates/core_posts/post_detail.html:25 templates/core_posts/ribbon.html:21
+#: templates/news/news_detail.html:26
+msgid "by"
+msgstr "от"
+
+#: templates/core_posts/post_detail.html:30 templates/core_posts/ribbon.html:26
+msgid "Post content"
+msgstr "Содержание поста"
+
+#: templates/core_posts/post_detail.html:38 templates/core_posts/ribbon.html:34
+msgid "Post information"
+msgstr "Информация о посте"
+
+#: templates/core_posts/post_detail.html:39 templates/core_posts/ribbon.html:35
+#: templates/news/news_detail.html:41
+msgid "Created"
+msgstr "Создано"
+
+#: templates/core_posts/post_detail.html:40 templates/core_posts/ribbon.html:36
+#: templates/news/news_detail.html:42
+msgid "Updated"
+msgstr "Обновлено"
+
+#: templates/core_posts/post_detail.html:46 templates/core_posts/ribbon.html:49
+#: templates/news/news_detail.html:48
+msgid "Download file"
+msgstr "Скачать файл"
+
+#: templates/core_posts/post_detail.html:48 templates/core_posts/ribbon.html:43
+msgid "Post attachment"
+msgstr "Вложение поста"
+
+#: templates/core_posts/post_detail.html:60 templates/news/news_detail.html:62
+msgid "Delete attachment"
+msgstr "Удалить вложение"
+
+#: templates/core_posts/post_detail.html:65 templates/news/news_detail.html:67
+msgid "No file attached"
+msgstr "Файл не прикреплен"
+
+#: templates/core_posts/post_detail.html:71
+#: templates/core_posts/post_detail.html:109 templates/news/news_detail.html:73
+msgid "Edit"
+msgstr "Редактировать"
+
+#: templates/core_posts/post_detail.html:72
+#: templates/core_posts/post_detail.html:110 templates/news/news_detail.html:74
+msgid "Delete"
+msgstr "Удалить"
+
+#: templates/core_posts/post_detail.html:82 templates/news/news_detail.html:81
+msgid "Like"
+msgstr "Нравится"
+
+#: templates/core_posts/post_detail.html:88 templates/news/news_detail.html:87
+msgid "Dislike"
+msgstr "Не нравится"
+
+#: templates/core_posts/post_detail.html:95
+msgid "Comments"
+msgstr "Комментарии"
+
+#: templates/core_posts/post_detail.html:115
+msgid "No comments yet."
+msgstr "Комментариев пока нет."
+
+#: templates/core_posts/post_form_fields.html:4
+msgid "Enter publication title"
+msgstr "Введите заголовок публикации"
+
+#: templates/core_posts/post_form_fields.html:8
+msgid "Publication text"
+msgstr "Текст публикации"
+
+#: templates/core_posts/post_form_fields.html:9
+msgid "Describe the publication..."
+msgstr "Опишите публикацию..."
+
+#: templates/core_posts/post_form_fields.html:16
+#: templates/news/post_form_fields.html:16
+msgid "Add file"
+msgstr "Добавить файл"
+
+#: templates/core_posts/post_form_fields.html:16
+#: templates/news/post_form_fields.html:16
+msgid "Click to select attachment"
+msgstr "Нажмите, чтобы выбрать вложение"
+
+#: templates/core_posts/post_list.html:3
+msgid "Post list"
+msgstr "Список постов"
+
+#: templates/core_posts/post_list.html:7
+msgid "Community"
+msgstr "Сообщество"
+
+#: templates/core_posts/post_list.html:8
+msgid "Publications"
 msgstr "Публикации"
 
-msgid "Пошук публікацій"
+#: templates/core_posts/post_list.html:12
+msgid "Search publications"
 msgstr "Поиск публикаций"
 
-msgid "Введіть пошуковий запит"
+#: templates/core_posts/post_list.html:13 templates/news/news_list.html:13
+msgid "Enter search query"
 msgstr "Введите поисковый запрос"
 
-msgid "Автор: %(username)s"
+#: templates/core_posts/post_list.html:15 templates/news/news_list.html:15
+msgid "Search"
+msgstr "Поиск"
+
+#: templates/core_posts/post_list.html:27
+#, python-format
+msgid "Author: %(username)s"
 msgstr "Автор: %(username)s"
 
-msgid "За запитом «%(query)s» публікацій не знайдено."
-msgstr "По запросу «%(query)s» публикации не найдены."
+#: templates/core_posts/post_list.html:36
+#, python-format
+msgid "No publications found for query \"%(query)s\"."
+msgstr "Публикации по запросу \"%(query)s\" не найдены."
 
-msgid "Поки що немає публікацій."
-msgstr "Пока нет публикаций."
+#: templates/core_posts/post_list.html:38
+msgid "No publications yet."
+msgstr "Публикаций пока нет."
 
-msgid "Список новин"
+#: templates/core_posts/ribbon.html:3
+msgid "Feed"
+msgstr "Лента"
+
+#: templates/core_posts/ribbon.html:15
+msgid "Post details"
+msgstr "Детали поста"
+
+#: templates/core_posts/ribbon.html:52
+msgid "No attachments."
+msgstr "Вложений нет."
+
+#: templates/core_posts/ribbon.html:58
+msgid "No recommended publications yet."
+msgstr "Рекомендуемых публикаций пока нет."
+
+#: templates/core_profile/change_settings.html:3
+msgid "Змінити налаштування"
+msgstr "Изменить настройки"
+
+#: templates/core_profile/change_settings.html:5
+#: templates/core_profile/edit_profile.html:5
+#: templates/core_profile/profile.html:5
+msgid "Обліковий запис"
+msgstr "Учетная запись"
+
+#: templates/core_profile/change_settings.html:5
+#: templates/core_profile/profile.html:26
+msgid "Налаштування сповіщень"
+msgstr "Настройки уведомлений"
+
+#: templates/core_profile/change_settings.html:10
+msgid "Зберегти зміни"
+msgstr "Сохранить изменения"
+
+#: templates/core_profile/edit_profile.html:3
+msgid "Редагування профілю"
+msgstr "Редактирование профиля"
+
+#: templates/core_profile/edit_profile.html:5
+#: templates/core_profile/profile.html:25
+msgid "Змінити профіль"
+msgstr "Редактировать профиль"
+
+#: templates/core_profile/edit_profile.html:9
+msgid "Аватар"
+msgstr "Аватар"
+
+#: templates/core_profile/edit_profile.html:12
+#: templates/core_profile/edit_profile.html:14
+#: templates/core_profile/profile.html:13
+#: templates/core_profile/stranger_profile.html:24
+msgid "Біографія"
+msgstr "О себе"
+
+#: templates/core_profile/edit_profile.html:18
+msgid "Особисті дані"
+msgstr "Личные данные"
+
+#: templates/core_profile/edit_profile.html:20
+#: templates/core_profile/profile.html:15
+msgid "Ім'я"
+msgstr "Имя"
+
+#: templates/core_profile/edit_profile.html:24
+#: templates/core_profile/profile.html:18
+msgid "Прізвище"
+msgstr "Фамилия"
+
+#: templates/core_profile/edit_profile.html:29
+msgid "Підтвердити"
+msgstr "Подтвердить"
+
+#: templates/core_profile/edit_profile.html:30
+msgid "Скинути аватар"
+msgstr "Сбросить аватар"
+
+#: templates/core_profile/profile.html:3
+msgid "Профіль"
+msgstr "Профиль"
+
+#: templates/core_profile/profile.html:5
+msgid "Мій профіль"
+msgstr "Мой профиль"
+
+#: templates/core_profile/profile.html:23
+msgid "Ви ще не додали біографію."
+msgstr "Вы еще не добавили информацию о себе."
+
+#: templates/core_profile/profile.html:25
+#, fuzzy
+#| msgid "Ви ще не додали біографію."
+msgid "Видалити біографію"
+msgstr "Вы еще не добавили информацию о себе."
+
+#: templates/core_profile/profile.html:29
+msgid "Друзі"
+msgstr "Друзья"
+
+#: templates/core_profile/profile.html:46
+msgid "У вас поки немає друзів."
+msgstr "У вас пока нет друзей."
+
+#: templates/core_profile/profile.html:48
+#, fuzzy
+#| msgid "Знайдіть людей"
+msgid "Знайти людей"
+msgstr "Найдите людей"
+
+#: templates/core_profile/stranger_profile.html:3
+#: templates/core_profile/stranger_profile.html:6
+msgid "Профіль користувача"
+msgstr "Профиль пользователя"
+
+#: templates/core_profile/stranger_profile.html:33
+msgid "Цей користувач надіслав вам запит у друзі"
+msgstr "Этот пользователь отправил вам запрос в друзья"
+
+#: templates/core_profile/stranger_profile.html:34
+msgid "Прийняти запит"
+msgstr "Принять запрос"
+
+#: templates/core_profile/stranger_profile.html:37
+msgid "Запит у друзі надіслано"
+msgstr "Запрос в друзья отправлен"
+
+#: templates/news/confirm_delete_news.html:7
+#, python-format
+msgid "Are you sure you want to delete news \"%(title)s\"?"
+msgstr "Вы уверены, что хотите удалить новость \"%(title)s\"?"
+
+#: templates/news/create_news.html:3
+msgid "Create new news"
+msgstr "Создать новую новость"
+
+#: templates/news/create_news.html:9
+msgid "Create news"
+msgstr "Создать новость"
+
+#: templates/news/create_news.html:10
+msgid "Describe the news."
+msgstr "Опишите новость."
+
+#: templates/news/create_news.html:12 templates/news/edit_news.html:12
+msgid "Back to news"
+msgstr "Вернуться к новостям"
+
+#: templates/news/create_news.html:18
+msgid "The news will be published under your name."
+msgstr "Новость будет опубликована от вашего имени."
+
+#: templates/news/edit_news.html:3 templates/news/edit_news.html:8
+msgid "Editing news"
+msgstr "Редактирование новости"
+
+#: templates/news/edit_news.html:9
+msgid "Update news"
+msgstr "Обновить новость"
+
+#: templates/news/edit_news.html:10
+msgid "Make changes to keep the news up to date."
+msgstr "Внесите изменения, чтобы новость оставалась актуальной."
+
+#: templates/news/news_detail.html:29
+msgid "Author not specified"
+msgstr "Автор не указан"
+
+#: templates/news/news_detail.html:35
+msgid "News content"
+msgstr "Содержание новости"
+
+#: templates/news/news_detail.html:40
+msgid "News information"
+msgstr "Информация о новости"
+
+#: templates/news/news_detail.html:50
+msgid "News attachment"
+msgstr "Вложение новости"
+
+#: templates/news/news_list.html:3
+msgid "News list"
 msgstr "Список новостей"
 
-msgid "Новини"
+#: templates/news/news_list.html:7
+msgid "Updates"
+msgstr "Обновления"
+
+#: templates/news/news_list.html:8
+msgid "News"
 msgstr "Новости"
 
-msgid "Пошук новин"
+#: templates/news/news_list.html:12
+msgid "Search news"
 msgstr "Поиск новостей"
 
+#: templates/news/news_list.html:27
 msgid "Автор не вказаний"
 msgstr "Автор не указан"
 
-msgid "За запитом «%(query)s» новин не знайдено."
-msgstr "По запросу «%(query)s» новости не найдены."
+#: templates/news/news_list.html:36
+#, python-format
+msgid "No news found for query \"%(query)s\"."
+msgstr "Новости по запросу \"%(query)s\" не найдены."
 
-msgid "Поки що немає новин."
-msgstr "Пока нет новостей."
+#: templates/news/news_list.html:38
+msgid "No news yet."
+msgstr "Новостей пока нет."
+
+#: templates/news/post_form_fields.html:4
+msgid "Enter news title"
+msgstr "Введите заголовок новости"
+
+#: templates/news/post_form_fields.html:8
+msgid "News text"
+msgstr "Текст новости"
+
+#~ msgid "Зберегти фото"
+#~ msgstr "Сохранить фото"
+
+#~ msgid "Список постів"
+#~ msgstr "Список публикаций"
+
+#~ msgid "Публікації"
+#~ msgstr "Публикации"
+
+#~ msgid "Пошук публікацій"
+#~ msgstr "Поиск публикаций"
+
+#~ msgid "Введіть пошуковий запит"
+#~ msgstr "Введите поисковый запрос"
+
+#~ msgid "За запитом «%(query)s» публікацій не знайдено."
+#~ msgstr "По запросу «%(query)s» публикации не найдены."
+
+#~ msgid "Поки що немає публікацій."
+#~ msgstr "Пока нет публикаций."
+
+#~ msgid "Список новин"
+#~ msgstr "Список новостей"
+
+#~ msgid "Новини"
+#~ msgstr "Новости"
+
+#~ msgid "Пошук новин"
+#~ msgstr "Поиск новостей"
+
+#~ msgid "За запитом «%(query)s» новин не знайдено."
+#~ msgstr "По запросу «%(query)s» новости не найдены."
+
+#~ msgid "Поки що немає новин."
+#~ msgstr "Пока нет новостей."

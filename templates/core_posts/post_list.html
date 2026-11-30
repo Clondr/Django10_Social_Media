@@ -1,26 +1,30 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% translate "Список постів" %}{% endblock %}
+{% block title %}{% translate "Post list" %}{% endblock %}
 
 {% block content %}
   <header class="page-heading">
-    <p class="eyebrow">{% translate "Спільнота" %}</p>
-    <h1 class="display-title">{% translate "Публікації" %}</h1>
+    <p class="eyebrow">{% translate "Community" %}</p>
+    <h1 class="display-title">{% translate "Publications" %}</h1>
   </header>
   <form method="get" action="{% url 'post_list' %}" class="panel panel-body search-form">
     <div class="field-group">
-      <label class="field-label" for="post-search">{% translate "Пошук публікацій" %}</label>
-      <input class="input-control" id="post-search" type="search" name="q" placeholder="{% translate 'Введіть пошуковий запит' %}" value="{{ search_query }}">
+      <label class="field-label" for="post-search">{% translate "Search publications" %}</label>
+      <input class="input-control" id="post-search" type="search" name="q" placeholder="{% translate 'Enter search query' %}" value="{{ search_query }}">
     </div>
-    <button class="button-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Пошук" %}</button>
+    <button class="button-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Search" %}</button>
   </form>
   <ul class="list-stack mt-6 post-feed">
     {% for post in posts %}
       <li class="panel panel-body post-feed-card">
         <div class="post-meta">
           <a class="person-summary" href="{% url 'profile-view' post.author.id %}">
-            <img src="{{ post.author.profile.avatar.url }}" alt="{% blocktrans with username=post.author.username %}Аватар {{ username }}{% endblocktrans %}" class="person-avatar">
-            <span><strong>{{ post.author.username }}</strong><small>{% blocktrans with username=post.author.username %}Автор: {{ username }}{% endblocktrans %}</small></span>
+            {% if post.author.profile.avatar.name %}
+              <img src="{{ post.author.profile.avatar.url }}" alt="{% blocktrans with username=post.author.username %}Avatar of {{ username }}{% endblocktrans %}" class="person-avatar">
+            {% else %}
+              <i class="bi bi-person-circle person-avatar-fallback" aria-hidden="true"></i>
+            {% endif %}
+            <span><strong>{{ post.author.username }}</strong><small>{% blocktrans with username=post.author.username %}Author: {{ username }}{% endblocktrans %}</small></span>
           </a>
         </div>
         <h2 class="section-title"><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
@@ -29,9 +33,9 @@
     {% empty %}
       <li class="panel panel-body empty-state">
                 {% if search_query %}
-          {% blocktrans with query=search_query %}За запитом «{{ query }}» публікацій не знайдено.{% endblocktrans %}
+          {% blocktrans with query=search_query %}No publications found for query "{{ query }}".{% endblocktrans %}
                 {% else %}
-          {% translate "Поки що немає публікацій." %}
+          {% translate "No publications yet." %}
                 {% endif %}
       </li>
     {% endfor %}

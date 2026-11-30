@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% block title %} Редагування коментаря {% endblock %}
+{% load i18n %}
+{% block title %} {% translate "Edit comment" %} {% endblock %}
 
 {% block content %}
     <div class="comment-form-layout">
         <div class="comment-form-heading">
-            <p class="eyebrow">Обговорення посту</p>
-            <h1 class="display-title">Редагуйте коментар</h1>
-            <p class="lead-copy">Оновіть текст коментаря та збережіть зміни.</p>
+            <p class="eyebrow">{% translate "Post discussion" %}</p>
+            <h1 class="display-title">{% translate "Edit comment" %}</h1>
+            <p class="lead-copy">{% translate "Update the comment text and save changes." %}</p>
         </div>
         <form method="post" class="comment-form">
             {% csrf_token %}
@@ -18,13 +19,13 @@
                 {{ form.content }}
                 <div class="comment-form-meta">
                     {% if form.content.help_text %}<small>{{ form.content.help_text }}</small>{% endif %}
-                    <span><i class="bi bi-chat-left-text" aria-hidden="true"></i> Будьте ввічливими</span>
+                    <span><i class="bi bi-chat-left-text" aria-hidden="true"></i> {% translate "Be polite" %}</span>
                 </div>
                 {% for error in form.content.errors %}<div class="post-form-error">{{ error }}</div>{% endfor %}
             </div>
             <div class="comment-form-footer">
-                <a class="button-outline comment-form-cancel" href="{% url 'post_detail' post.id %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Назад до посту</a>
-                <button type="submit" class="button-primary"><i class="bi bi-check2" aria-hidden="true"></i> Зберегти зміни</button>
+                <a class="button-outline comment-form-cancel" href="{% url 'post_detail' post.id %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% translate "Back to post" %}</a>
+                <button type="submit" class="button-primary"><i class="bi bi-check2" aria-hidden="true"></i> {% translate "Save changes" %}</button>
             </div>
         </form>
     </div>

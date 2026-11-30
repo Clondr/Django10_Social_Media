@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% translate "Список новин" %}{% endblock %}
+{% block title %}{% translate "News list" %}{% endblock %}
 
 {% block content %}
   <header class="page-heading">
-    <p class="eyebrow">{% translate "Оновлення" %}</p>
-    <h1 class="display-title">{% translate "Новини" %}</h1>
+    <p class="eyebrow">{% translate "Updates" %}</p>
+    <h1 class="display-title">{% translate "News" %}</h1>
   </header>
   <form method="get" action="{% url 'news_list' %}" class="panel panel-body search-form">
     <div class="field-group">
-      <label class="field-label" for="news-search">{% translate "Пошук новин" %}</label>
-      <input class="input-control" id="news-search" type="search" name="q" placeholder="{% translate 'Введіть пошуковий запит' %}" value="{{ search_query }}">
+      <label class="field-label" for="news-search">{% translate "Search news" %}</label>
+      <input class="input-control" id="news-search" type="search" name="q" placeholder="{% translate 'Enter search query' %}" value="{{ search_query }}">
     </div>
-    <button class="button-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Пошук" %}</button>
+    <button class="button-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> {% translate "Search" %}</button>
   </form>
   <ul class="list-stack mt-6 post-feed">
     {% for news in news_items %}
@@ -33,9 +33,9 @@
     {% empty %}
       <li class="panel panel-body empty-state">
                 {% if search_query %}
-          {% blocktrans with query=search_query %}За запитом «{{ query }}» новин не знайдено.{% endblocktrans %}
+          {% blocktrans with query=search_query %}No news found for query "{{ query }}".{% endblocktrans %}
                 {% else %}
-          {% translate "Поки що немає новин." %}
+          {% translate "No news yet." %}
                 {% endif %}
       </li>
     {% endfor %}

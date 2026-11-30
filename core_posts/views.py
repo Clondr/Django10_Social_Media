@@ -4,6 +4,7 @@ from django.db.models import Q, Prefetch, Count
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.http import Http404
+from django.utils.translation import gettext as _
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from .models import Post, Comment, Reaction, Subscription, News
@@ -71,64 +72,54 @@ def create_post(request):
 @login_required
 def delete_post(request, post_id):
     # Logic to delete a specific post by its ID
-    post = get_object_or_404(Post, id=post_id)
-    if request.user.profile.role == 'admin':
-        if request.method == 'POST':
-            post.delete()
-            if notifications_enabled(post.author.profile, 'receive_administration_notifications'):
-                create_notice(
-                    post.author.profile,
-                    f'Ваш пост був «{post.title}» видален адміністратором.',
-                    'administration',
-                )
-            return redirect('post_list')
-        return render(request, 'core_posts/confirm_delete.html', {'post': post})
-    elif request.user == post.author:
-        if request.method == 'POST':
-            post.delete()
-            return redirect('post_list')
-        return render(request, 'core_posts/confirm_delete.html', {'post': post})
-    else:
+    post = get_object_or_404(Post.objects.select_related('author', 'author__profile'), id=post_id)
+    is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
+    is_author = request.user == post.author
+
+    if not (is_admin or is_author):
         return redirect('home')
+
+    if request.method == 'POST':
+        post.delete()
+        if is_admin and notifications_enabled(post.author.profile, 'receive_administration_notifications'):
+            create_notice(
+                post.author.profile,
+                _(f'Your post "{post.title}" was deleted by an administrator.'),
+                'administration',
+            )
+        return redirect('post_list')
+
+    return render(request, 'core_posts/confirm_delete.html', {'post': post})
 
 
 @login_required
 @require_POST
 def delete_post_attachment(request, post_id):
-    post = get_object_or_404(Post, id=post_id)
-    if (
-        request.user != post.author
-        and not request.user.is_superuser
-        and request.user.profile.role != 'admin'
-    ):
-        return redirect('home')
-    if request.user.profile.role == 'admin':
-        if post.file:
-            post.file = None
-            if notifications_enabled(post.author.profile, 'receive_administration_notifications'):
-                create_notice(
-                    post.author.profile,
-                    f'З вашого поста «{post.title}» адміністратор видалив вложення.',
-                    'administration',
-                )
-            post.save()
+    post = get_object_or_404(Post.objects.select_related('author', 'author__profile'), id=post_id)
+    is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
 
-    elif request.user == post.author:
-        if post.file:
-            post.file = None
-            post.save()
+    if request.user != post.author and not request.user.is_superuser and not is_admin:
+        return redirect('home')
+
+    if post.file:
+        post.file = None
+        if is_admin and notifications_enabled(post.author.profile, 'receive_administration_notifications'):
+            create_notice(
+                post.author.profile,
+                _(f'An administrator deleted an attachment from your post "{post.title}".'),
+                'administration',
+            )
+        post.save()
     return redirect('post_detail', post_id=post.id)
 
 
 @login_required
 @require_POST
 def delete_news_attachment(request, news_id):
-    news = get_object_or_404(News, id=news_id)
-    if (
-        request.user != news.author
-        and not request.user.is_superuser
-        and request.user.profile.role != 'admin'
-    ):
+    news = get_object_or_404(News.objects.select_related('author', 'author__profile'), id=news_id)
+    is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
+
+    if request.user != news.author and not request.user.is_superuser and not is_admin:
         return redirect('home')
 
     if news.file:
@@ -155,61 +146,66 @@ def edit_post(request, post_id):
 @login_required
 def create_comment(request, post_id):
     # Logic to handle comment creation for a specific post
-    form = CommentForm(request.POST or None)
     post = get_object_or_404(Post, id=post_id)
-    if request.user == post.author:
-        return render(request, 'core_posts/create_comment.html', {'post': post, 'error': 'You cannot comment on your own post.'})
+
+    # Check if user already commented
+    if post.has_user_commented(request.user):
+        return render(request, 'core_posts/create_comment.html', {'post': post, 'error': _('You have already commented on this post.')})
+
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.author = request.user
+            comment.save()
+            post.comments.add(comment)
+            return redirect('post_detail', post_id=post.id)
     else:
-        if post.only_one_comment_on_user(request.user):
-            return render(request, 'core_posts/create_comment.html', {'post': post, 'error': 'You have already commented on this post.'})
-        if request.method == 'POST':
-            content = request.POST.get('content')
-            if content:
-                comment = Comment.objects.create(author=request.user, content=content)
-                post.comments.add(comment)
-                return redirect('post_detail', post_id=post.id)
-        return render(request, 'core_posts/create_comment.html', {'post': post, 'form': form})
+        form = CommentForm()
+
+    return render(request, 'core_posts/create_comment.html', {'post': post, 'form': form})
 
 
 @login_required
 def delete_comment(request, post_id, comment_id):
     # Logic to delete a specific comment by its ID for a specific post
-    post = get_object_or_404(Post, id=post_id)
-    comment = get_object_or_404(Comment, id=comment_id)
-    if request.user.profile.role == 'admin':
-        if request.method == 'POST':
-            post.comments.remove(comment)
-            comment.delete()
-            if notifications_enabled(comment.author.profile, 'receive_administration_notifications'):
-                create_notice(
-                    comment.author.profile,
-                    f'Ваш комментарій к посту «{post.title}» видален адміністратором.',
-                    'administration',
-                )
-            return redirect('post_detail', post_id=post.id)
-        return render(request, 'core_posts/confirm_delete_comment.html', {'post': post, 'comment': comment})
-    elif request.user == comment.author:
-        if request.method == 'POST':
-            post.comments.remove(comment)
-            comment.delete()
-            return redirect('post_detail', post_id=post.id)
-        return render(request, 'core_posts/confirm_delete_comment.html', {'post': post, 'comment': comment})
-    else:
+    post = get_object_or_404(Post.objects.select_related('author', 'author__profile'), id=post_id)
+    comment = get_object_or_404(Comment.objects.select_related('author', 'author__profile'), id=comment_id)
+
+    is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
+    is_author = request.user == comment.author
+
+    if not (is_admin or is_author):
         return redirect('home')
+
+    if request.method == 'POST':
+        post.comments.remove(comment)
+        comment.delete()
+        if is_admin and notifications_enabled(comment.author.profile, 'receive_administration_notifications'):
+            create_notice(
+                comment.author.profile,
+                _(f'Your comment on post "{post.title}" was deleted by an administrator.'),
+                'administration',
+            )
+        return redirect('post_detail', post_id=post.id)
+
+    return render(request, 'core_posts/confirm_delete_comment.html', {'post': post, 'comment': comment})
 
 
 @login_required
 def edit_comment(request, comment_id):
-    comment = get_object_or_404(Comment, id=comment_id)
-    post = get_object_or_404(Post, comments=comment)
+    comment = get_object_or_404(Comment.objects.select_related('author', 'author__profile'), id=comment_id)
+    post = get_object_or_404(Post.objects.filter(comments=comment))
+
+    is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
+
     if request.method == 'POST':
-        if request.user != comment.author and request.user.profile.role != 'admin':
+        if request.user != comment.author and not is_admin:
             return redirect('home')
-        else:
-            form = CommentForm(request.POST, instance=comment)
-            if form.is_valid():
-                form.save()
-                return redirect('post_detail', post_id=post.id)
+        form = CommentForm(request.POST, instance=comment)
+        if form.is_valid():
+            form.save()
+            return redirect('post_detail', post_id=post.id)
     else:
         form = CommentForm(instance=comment)
     return render(request, 'core_posts/edit_comment.html', {'post': post, 'comment': comment, 'form': form})
@@ -235,7 +231,7 @@ def react_to_post(request, content_type, post_id, reaction_type):
     if request.method == 'POST':
         valid_reactions = dict(Reaction.REACTION_CHOICES)
         if reaction_type not in valid_reactions:
-            return JsonResponse({'error': 'Invalid reaction type.'}, status=400)
+            return JsonResponse({'error': _('Invalid reaction type.')}, status=400)
 
         # Both Post and News have reactions GenericRelation
         if hasattr(obj, 'reactions'):
@@ -290,7 +286,7 @@ def react_to_post(request, content_type, post_id, reaction_type):
             return JsonResponse(reaction)
         # Redirect appropriately based on object type
         return redirect(redirect_url, **{redirect_kwarg: obj.id})
-    return JsonResponse({'error': 'POST required.'}, status=405)
+    return JsonResponse({'error': _('POST required.')}, status=405)
 
 
 @login_required
@@ -298,18 +294,18 @@ def subscribe_to_user(request, user_id):
     if request.method == 'POST':
         user_to_follow = get_object_or_404(User, id=user_id)
         if user_to_follow == request.user:
-            return JsonResponse({'error': 'You cannot follow yourself.'}, status=400)
+            return JsonResponse({'error': _('You cannot follow yourself.')}, status=400)
         subscription, created = Subscription.objects.get_or_create(user=user_to_follow, follower=request.user)
         if not created:
-            return JsonResponse({'error': 'You are already following this user.'}, status=400)
+            return JsonResponse({'error': _('You are already following this user.')}, status=400)
         if notifications_enabled(user_to_follow.profile, 'receive_subscription_notifications'):
             create_notice(
                 user_to_follow.profile,
-                f'{request.user.username} подписался на вас.',
+                _(f'{request.user.username} subscribed to you.'),
                 'subscription',
             )
-        return JsonResponse({'message': f'You are now following {user_to_follow.username}.'})
-    return JsonResponse({'error': 'POST required.'}, status=405)
+        return JsonResponse({'message': _(f'You are now following {user_to_follow.username}.')})
+    return JsonResponse({'error': _('POST required.')}, status=405)
 
 
 @login_required
@@ -325,27 +321,29 @@ def unsubscribe_from_user(request, user_id):
         subscription = Subscription.objects.filter(user=user_to_unfollow, follower=request.user).first()
         if subscription:
             subscription.delete()
-            return JsonResponse({'message': f'You have unsubscribed from {user_to_unfollow.username}.'})
+            return JsonResponse({'message': _(f'You have unsubscribed from {user_to_unfollow.username}.')})
         else:
-            return JsonResponse({'error': 'You are not following this user.'}, status=400)
-    return JsonResponse({'error': 'POST required.'}, status=405)
+            return JsonResponse({'error': _('You are not following this user.')}, status=400)
+    return JsonResponse({'error': _('POST required.')}, status=405)
 
 
 @login_required
 def recommendation_for_user(request):
+    # Get the current user's profile safely
+    user_profile = getattr(request.user, 'profile', None)
+    if not user_profile:
+        return render(request, 'core_posts/ribbon.html', {'recommended_posts': Post.objects.none()})
 
-    # Get the current user's profile
-    user_profile = request.user.profile
-
-    # Get the friends of the current user
-    friends = user_profile.friends.all()
+    # Get the friends of the current user (handle missing friends field)
+    friends = getattr(user_profile, 'friends', None)
+    friend_profiles = friends.all() if friends else user_profile.__class__.objects.none()
 
     # Get the users the current user is subscribed to
     subscriptions = Subscription.objects.filter(follower=request.user).values_list('user', flat=True)
 
     # Get posts from friends that the user hasn't commented on yet
     recommended_posts = Post.objects.filter(
-        Q(author__profile__in=friends) |
+        Q(author__profile__in=friend_profiles) |
         Q(author_id__in=subscriptions)
     ).exclude(
         comments__author=request.user
@@ -360,7 +358,7 @@ def recommendation_for_user(request):
 
 @login_required
 def create_news(request):
-    if request.user.profile.role != 'admin':
+    if not (hasattr(request.user, 'profile') and request.user.profile.role == 'admin'):
         return redirect('home')  # Redirect non-admin users to home or another page
     form = NewsForm(request.POST or None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
@@ -377,7 +375,7 @@ def create_news(request):
 
 @login_required
 def edit_news(request, news_id):
-    if request.user.profile.role != 'admin':
+    if not (hasattr(request.user, 'profile') and request.user.profile.role == 'admin'):
         return redirect('home')  # Redirect non-admin users to home or another page
     news = get_object_or_404(News, id=news_id)
     form = NewsForm(
@@ -397,14 +395,13 @@ def edit_news(request, news_id):
 
 @login_required
 def delete_news(request, news_id):
-    if request.user.profile.role != 'admin':
+    if not (hasattr(request.user, 'profile') and request.user.profile.role == 'admin'):
         return redirect('home')  # Redirect non-admin users to home or another page
-    else:
-        news = get_object_or_404(News, id=news_id)
-        if request.method == 'POST':
-            news.delete()
-            return redirect('news_list')
-        return render(request, 'news/confirm_delete_news.html', {'news': news})
+    news = get_object_or_404(News, id=news_id)
+    if request.method == 'POST':
+        news.delete()
+        return redirect('news_list')
+    return render(request, 'news/confirm_delete_news.html', {'news': news})
 
 
 def news_list(request):

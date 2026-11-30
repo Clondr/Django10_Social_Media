@@ -30,6 +30,10 @@ class Post(models.Model):
     comments = models.ManyToManyField(Comment, related_name='post_comments', blank=True)
     reactions = GenericRelation('Reaction', related_query_name='post')
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._original_file_name = self.file.name if self.file else None
+
     def __str__(self):
         return self.title
 
@@ -51,28 +55,19 @@ class Post(models.Model):
         return 'document'
 
     def save(self, *args, **kwargs):
-        old_file_name = None
-        if self.pk:
-            old_file_name = type(self).objects.filter(pk=self.pk).values_list('file', flat=True).first()
-
         super().save(*args, **kwargs)
+        if self._original_file_name and self._original_file_name != self.file.name:
+            self.file.storage.delete(self._original_file_name)
+        # Update the stored original file name for subsequent saves
+        self._original_file_name = self.file.name if self.file else None
 
-        if old_file_name and old_file_name != self.file.name:
-            self.file.storage.delete(old_file_name)
-
-    def only_one_comment_on_user(self, user):
+    def has_user_commented(self, user):
         """
         Check if the user has already commented on this post.
         Returns True if the user has commented, False otherwise.
         """
         return self.comments.filter(author=user).exists()
 
-@receiver(post_delete)
-def auto_delete_file_on_delete(sender, instance, **kwargs):
-    """Удаляет прикрепленный файл при удалении любого объекта модели."""
-    file_field = getattr(instance, 'file', None)
-    if file_field and file_field.name:
-        file_field.delete(save=False)
 
 class Reaction(models.Model):
     REACTION_CHOICES = [
@@ -115,6 +110,10 @@ class News(models.Model):
     )
     reactions = GenericRelation('Reaction', related_query_name='news')
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._original_file_name = self.file.name if self.file else None
+
     def __str__(self):
         return self.title
 
@@ -136,11 +135,17 @@ class News(models.Model):
         return 'document'
 
     def save(self, *args, **kwargs):
-        old_file_name = None
-        if self.pk:
-            old_file_name = type(self).objects.filter(pk=self.pk).values_list('file', flat=True).first()
-
         super().save(*args, **kwargs)
+        if self._original_file_name and self._original_file_name != self.file.name:
+            self.file.storage.delete(self._original_file_name)
+        # Update the stored original file name for subsequent saves
+        self._original_file_name = self.file.name if self.file else None
 
-        if old_file_name and old_file_name != self.file.name:
-            self.file.storage.delete(old_file_name)
+
+@receiver(post_delete, sender=Post)
+@receiver(post_delete, sender=News)
+def auto_delete_file_on_delete(sender, instance, **kwargs):
+    """Удаляет прикрепленный файл при удалении объекта Post или News."""
+    file_field = getattr(instance, 'file', None)
+    if file_field and file_field.name:
+        file_field.delete(save=False)

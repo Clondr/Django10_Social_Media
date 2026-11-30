@@ -1,30 +1,37 @@
 {% extends "base.html" %}
-{% block title %} Мої підписки {% endblock %}
+{% load i18n %}
+{% block title %} {% translate "My subscriptions" %} {% endblock %}
 
 {% block content %}
-    <h1 class="display-title">Мої підписки</h1>
+    <h1 class="display-title">{% translate "My subscriptions" %}</h1>
     <section class="subscriptions-list">
         {% if subscriptions %}
+            <ul class="list-stack">
             {% for subscription in subscriptions %}
-                <div class="post-meta flex items-center space-x-2">
-                    <li class="list-item chat-list-item">
-                    <p class="subscription-date">Дата підписки: {{ subscription.created_at }}</p>
-                    <p class="subscription-date">Підписка на: {{ subscription.user.username }}</p>
-                    <a href="{% url 'profile-view' subscription.user.id %}" class="button-secondary">Профіль користувача</a>
+                <li class="list-item chat-list-item">
+                    <div class="subscription-info">
                         {% if subscription.user.profile.avatar.name %}
-                            <img src="{{ subscription.user.profile.avatar.url }}" alt="Аватар {{ subscription.user.username }}" class="subscription-avatar">
+                            <img src="{{ subscription.user.profile.avatar.url }}" alt="{% blocktrans with username=subscription.user.username %}Avatar of {{ username }}{% endblocktrans %}" class="subscription-avatar">
                         {% else %}
                             <i class="bi bi-person-circle" aria-hidden="true"></i>
                         {% endif %}
-                        <span>{{ subscription.user.username }}</span>
+                        <div>
+                            <p class="subscription-date">{% translate "Subscribed to:" %} <strong>{{ subscription.user.username }}</strong></p>
+                            <p class="subscription-date">{% translate "Subscription date:" %} {{ subscription.created_at }}</p>
+                        </div>
+                    </div>
+                    <div class="subscription-actions">
+                        <a href="{% url 'profile-view' subscription.user.id %}" class="button-secondary">{% translate "User profile" %}</a>
                         <form method="post" action="{% url 'unsubscribe_from_user' subscription.user.id %}">
                             {% csrf_token %}
-                            <button type="submit" class="button-danger">Відписатися</button>
-                    </li>
-                </div>
+                            <button type="submit" class="button-danger">{% translate "Unsubscribe" %}</button>
+                        </form>
+                    </div>
+                </li>
             {% endfor %}
+            </ul>
         {% else %}
-            <p>Ви ще не підписані на жодного користувача.</p>
+            <p>{% translate "You are not subscribed to any users yet." %}</p>
         {% endif %}
     </section>
 {% endblock %}

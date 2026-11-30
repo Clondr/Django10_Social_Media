@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% block title %} Підтвердження видалення коментаря {% endblock %}
+{% load i18n %}
+{% block title %} {% translate "Confirm comment deletion" %} {% endblock %}
 
 {% block content %}
-    <h1 class="display-title">Підтвердження видалення</h1>
-    <p class="muted-copy">Ви впевнені, що хочете видалити коментар "{{ comment.content }}"?</p>
+    <h1 class="display-title">{% translate "Confirm deletion" %}</h1>
+    <p class="muted-copy">{% blocktrans with content=comment.content %}Are you sure you want to delete comment "{{ content }}"?{% endblocktrans %}</p>
     <form class="panel panel-body form-stack max-w-xl" method="post" action="{% url 'delete_comment' post.id comment.id %}">
         {% csrf_token %}
-        <button type="submit" class="button-danger">Так, видалити</button>
-        <a href="{% url 'post_detail' post.id %}" class="button-secondary">Скасувати</a>
+        <button type="submit" class="button-danger">{% translate "Yes, delete" %}</button>
+        <a href="{% url 'post_detail' post.id %}" class="button-secondary">{% translate "Cancel" %}</a>
     </form>
 {% endblock %}

@@ -1,12 +1,13 @@
 {% extends "base.html" %}
-{% block title %} Підтвердження видалення {% endblock %}
+{% load i18n %}
+{% block title %} {% translate "Confirm deletion" %} {% endblock %}
 
 {% block content %}
-    <h1 class="display-title">Підтвердження видалення</h1>
-    <p class="muted-copy">Ви впевнені, що хочете видалити новину "{{ news.title }}"?</p>
+    <h1 class="display-title">{% translate "Confirm deletion" %}</h1>
+    <p class="muted-copy">{% blocktrans with title=news.title %}Are you sure you want to delete news "{{ title }}"?{% endblocktrans %}</p>
     <form class="panel panel-body form-stack max-w-xl" method="post" action="{% url 'delete_news' news.id %}">
         {% csrf_token %}
-        <button type="submit" class="button-danger">Так, видалити</button>
-        <a href="{% url 'news_list' %}" class="button-secondary">Скасувати</a>
+        <button type="submit" class="button-danger">{% translate "Yes, delete" %}</button>
+        <a href="{% url 'news_list' %}" class="button-secondary">{% translate "Cancel" %}</a>
     </form>
 {% endblock %}

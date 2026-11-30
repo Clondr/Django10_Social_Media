@@ -75,7 +75,7 @@ class FriendSearchStateTests(TestCase):
         client = self.client
         client.force_login(viewer)
 
-        response = client.get(reverse('search-user-for-chat'), {'q': 'r'})
+        response = client.get(reverse('search-user-for-chat'), {'q': 'e'})
 
         self.assertEqual(response.status_code, 200)
         results = {profile.user.username: profile for profile in response.context['users']}

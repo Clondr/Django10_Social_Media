@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from .models import Comment, Post
 from core.utils.validators import FileTypeValidator, MAX_VIDEO_SIZE, ALL_ALLOWED_MIME_TYPES
 
@@ -6,15 +7,19 @@ from core.utils.validators import FileTypeValidator, MAX_VIDEO_SIZE, ALL_ALLOWED
 class NewsForm(forms.Form):
     title = forms.CharField(
         max_length=255,
+        label=_('Title'),
         widget=forms.TextInput(attrs={'class': 'post-form-input', 'autocomplete': 'off'}),
     )
     content = forms.CharField(
+        label=_('Content'),
         widget=forms.Textarea(attrs={
             'class': 'post-form-input post-form-textarea',
             'rows': 8,
+            'placeholder': _('Describe the news...'),
         }),
     )
     file = forms.FileField(
+        label=_('Attachment'),
         required=False,
         widget=forms.FileInput(attrs={'class': 'post-form-file'}),
         validators=[FileTypeValidator(allowed_types=ALL_ALLOWED_MIME_TYPES, max_size=MAX_VIDEO_SIZE)],
@@ -23,28 +28,28 @@ class NewsForm(forms.Form):
 
 class PostForm(forms.ModelForm):
     title = forms.CharField(
-        max_length=200,
-        label='Заголовок',
-        help_text='Коротко опишіть, про що цей пост.',
+        max_length=255,
+        label=_('Title'),
+        help_text=_('Briefly describe what this post is about.'),
         widget=forms.TextInput(attrs={
             'class': 'post-form-input',
-            'placeholder': 'Наприклад: Мої нотатки про подорож',
+            'placeholder': _('For example: My travel notes'),
             'autocomplete': 'off',
         }),
     )
     content = forms.CharField(
-        label='Текст посту',
-        help_text='Поділіться думками, історією або корисною інформацією.',
+        label=_('Post text'),
+        help_text=_('Share your thoughts, story, or useful information.'),
         widget=forms.Textarea(attrs={
             'class': 'post-form-input post-form-textarea',
-            'placeholder': 'Напишіть щось, чим хочеться поділитися...',
+            'placeholder': _('Write something you want to share...'),
             'rows': 8,
         }),
     )
     file = forms.FileField(
-        label='Вкладення',
+        label=_('Attachment'),
         required=False,
-        help_text='Необов’язково. Зображення — до 1 МБ, інші файли — до 100 МБ. Відео — до 10 ГБ. Підтримувані формати: зображення, відео, аудіо, документи.',
+        help_text=_('Optional. Images — up to 1 MB, other files — up to 100 MB. Video — up to 10 GB. Supported formats: images, video, audio, documents.'),
         widget=forms.FileInput(attrs={'class': 'post-form-file'}),
         validators=[FileTypeValidator(allowed_types=ALL_ALLOWED_MIME_TYPES, max_size=MAX_VIDEO_SIZE)],
     )
@@ -53,21 +58,15 @@ class PostForm(forms.ModelForm):
         model = Post
         fields = ['title', 'content', 'file']
 
-    def clean_file(self):
-        file = self.cleaned_data.get('file')
-        if file:
-            # Additional validation can be added here
-            pass
-        return file
 
 class CommentForm(forms.ModelForm):
     content = forms.CharField(
-        label='Коментар',
+        label=_('Comment'),
         required=True,
-        help_text='Поділіться своїми думками або запитаннями.',
+        help_text=_('Share your thoughts or questions.'),
         widget=forms.Textarea(attrs={
             'class': 'comment-form-input comment-form-textarea',
-            'placeholder': 'Напишіть коментар...',
+            'placeholder': _('Write a comment...'),
             'rows': 4,
         }),
     )
