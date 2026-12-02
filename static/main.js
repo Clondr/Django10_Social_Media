@@ -188,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setSidebarState(isOpen) {
         if (!sidebar) return;
+        const isChatLayout = document.body.classList.contains('chat-layout');
         sidebar.classList.toggle('is-open', isOpen);
         sidebar.setAttribute('aria-hidden', String(!isOpen));
         if (sidebarBackdrop) {
@@ -197,7 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
             navbarMenuToggle.setAttribute('aria-expanded', String(isOpen));
         }
         document.body.classList.toggle('sidebar-open', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+        // Don't lock body overflow in chat layout - it manages its own scrolling
+        if (!isChatLayout) {
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
     }
 
     if (navbarMenuToggle && sidebar) {

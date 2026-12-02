@@ -147,7 +147,7 @@
         {% csrf_token %}
         <div class="field-group">
             <label for="content" class="field-label">{% translate "Ваше повідомлення" %}</label>
-            <textarea class="input-control" id="content" name="content" rows="3"></textarea>
+            <textarea class="input-control" id="content" name="content" rows="3" autofocus></textarea>
             <input type="hidden" name="ciphertext">
             <input type="hidden" name="nonce">
             
