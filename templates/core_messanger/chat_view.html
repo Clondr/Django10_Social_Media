@@ -14,7 +14,7 @@
                     <span id="chat-status-text"></span>
                 </div>
         </div>
-        <button type="button" class="btn-circle chat-group-toggle border border-teal-700/30 text-teal-800 dark:border-teal-300/30 dark:text-teal-200" data-group-menu-open aria-controls="group-menu" aria-expanded="false" aria-label="{% translate 'Відкрити властивості чату' %}" title="{% translate 'Властивості чату' %}">
+        <button type="button" class="btn-circle navbar-action" data-group-menu-open aria-controls="group-menu" aria-expanded="false" aria-label="{% translate 'Відкрити властивості чату' %}" title="{% translate 'Властивості чату' %}">
             <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
         </button>
     </header>
@@ -26,7 +26,7 @@
                     <p class="chat-eyebrow">{% translate "Налаштування" %}</p>
                     <h2 id="group-menu-title">{% translate "Властивості чату" %}</h2>
                 </div>
-                <button type="button" class="btn-circle border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-100" data-group-menu-close aria-label="{% translate 'Закрити меню' %}">
+                <button type="button" class="btn-circle navbar-action" data-group-menu-close aria-label="{% translate 'Закрити меню' %}">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
             </div>
@@ -40,18 +40,20 @@
             {% if can_manage_participants %}
             <section class="group-menu-section">
                 <h3>{% translate "Додати учасника" %}</h3>
-                <form method="post" action="{% url 'add-participant-to-chat' %}" class="group-add-form">
+                <form method="post" action="{% url 'add-participant-to-chat' %}" class="group-add-form form-stack">
                     {% csrf_token %}
                     <input type="hidden" name="chat_id" value="{{ chat.id }}">
-                    <label class="sr-only" for="participant_id">{% translate "Користувач" %}</label>
-                    <select class="input-control" id="participant_id" name="participant_id" required {% if not available_participants %}disabled{% endif %}>
-                        <option value="">{% translate "Оберіть користувача" %}</option>
-                        {% for participant in available_participants %}
-                        <option value="{{ participant.id }}">{{ participant.user.username }}</option>
-                        {% empty %}
-                        <option value="">{% translate "Немає доступних користувачів" %}</option>
-                        {% endfor %}
-                    </select>
+                    <div class="field-group">
+                        <label class="sr-only" for="participant_id">{% translate "Користувач" %}</label>
+                        <select class="input-control" id="participant_id" name="participant_id" required {% if not available_participants %}disabled{% endif %}>
+                            <option value="">{% translate "Оберіть користувача" %}</option>
+                            {% for participant in available_participants %}
+                            <option value="{{ participant.id }}">{{ participant.user.username }}</option>
+                            {% empty %}
+                            <option value="">{% translate "Немає доступних користувачів" %}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
                     <button type="submit" class="button-primary btn-icon" {% if not available_participants %}disabled{% endif %}>
                         <i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "Додати" %}
                     </button>
@@ -72,7 +74,7 @@
                             <a href="{% url 'profile-view' participant.user.id %}" class="participant-profile-link" aria-label="{% blocktrans with username=participant.user.username %}Переглянути профіль {{ username }}{% endblocktrans %}" title="{% translate 'Переглянути профіль' %}">
                                 <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
                             </a>
-                            <button type="submit" class="button-danger button-small button-outline" aria-label="{% blocktrans with username=participant.user.username %}Видалити {{ username }}{% endblocktrans %}" title="{% translate 'Видалити учасника' %}">
+                            <button type="submit" class="button-danger button-small button-outline btn-icon" aria-label="{% blocktrans with username=participant.user.username %}Видалити {{ username }}{% endblocktrans %}" title="{% translate 'Видалити учасника' %}">
                                 <i class="bi bi-person-dash" aria-hidden="true"></i>
                             </button>
                         </form>
@@ -86,7 +88,7 @@
             <section class="group-menu-section">
                 <form method="post" action="{% url 'leave-chat' chat.id %}">
                     {% csrf_token %}
-                    <button type="submit" class="button-danger button-outline w-full">
+                    <button type="submit" class="button-danger button-outline w-full btn-icon">
                         <i class="bi bi-box-arrow-right" aria-hidden="true"></i> {% translate "Покинути групу" %}
                     </button>
                 </form>
@@ -159,7 +161,7 @@
             <input type="hidden" name="self_nonce">
             <input type="hidden" name="public_key">
         </div>
-        <button class="button-primary" type="submit">{% translate "Відправити" %}</button>
+        <button class="button-primary w-full" type="submit">{% translate "Відправити" %}</button>
         <div class="encryption-status muted-copy" role="status"></div>
     </form>
 </div>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}{% endblock %}
+{% block meta_description %}{% if request.LANGUAGE_CODE == 'en' %}Django10 Social Media — a modern social platform with posts, profiles, private chats, and news.{% elif request.LANGUAGE_CODE == 'uk' %}Django10 Social Media — сучасна соціальна платформа з дописами, профілями, приватними чатами та новинами.{% else %}Django10 Social Media — современная социальная платформа с публикациями, профилями, приватными чатами и новостями.{% endif %}{% endblock %}
 {% block content %}
   {% if request.LANGUAGE_CODE == 'ru' %}
   <div id="home-content-ru">

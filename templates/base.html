@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}{% endblock %}">
     <title>{% block title %}{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -21,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{% static 'base.css' %}?v=10">
+    <link rel="stylesheet" href="{% static 'base.css' %}?v=11">
     <link rel="icon" type="image/jpg" href="{% static 'favicon.jpg' %}">
 </head>
 <body class="light-theme{% block body_class %}{% endblock %}" data-user-role="{{ request.user.profile.role|default:'anonymous' }}">
@@ -30,41 +31,70 @@
       {% csrf_token %}
     </form>
   {% endif %}
-  <nav class="navbar border-b border-slate-200/80 bg-white/80 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-slate-950/80">
-    <div class="flex w-full justify-end">
+  <nav class="navbar" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Main navigation{% elif request.LANGUAGE_CODE == 'uk' %}Головна навігація{% else %}Главная навигация{% endif %}">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="{% url 'home' %}" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}">
+        <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+        <span class="navbar-brand-text">{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}</span>
+      </a>
+      <div class="navbar-actions">
         {% if request.user.is_authenticated %}
-        <a class="mr-3 flex items-center gap-2 rounded-full border border-teal-700/30 px-3 py-2 text-teal-800 transition hover:bg-teal-50 dark:border-teal-300/30 dark:text-teal-200 dark:hover:bg-white/10" href="{% url 'all-notices' %}" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Notifications, unread: {{ unread_notice_count }}{% elif request.LANGUAGE_CODE == 'uk' %}Сповіщення, непрочитаних: {{ unread_notice_count }}{% else %}Уведомления, непрочитанных: {{ unread_notice_count }}{% endif %}">
-          <i class="bi bi-bell" aria-hidden="true"></i>
-          <span>{% if request.LANGUAGE_CODE == 'en' %}Notifications{% elif request.LANGUAGE_CODE == 'uk' %}Сповіщення{% else %}Уведомления{% endif %}</span>
-          <span data-unread-notice-count class="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white" {% if not unread_notice_count %}hidden{% endif %}>{{ unread_notice_count }}</span>
-        </a>
+          <a class="navbar-action" href="{% url 'all-notices' %}" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Notifications, unread: {{ unread_notice_count }}{% elif request.LANGUAGE_CODE == 'uk' %}Сповіщення, непрочитаних: {{ unread_notice_count }}{% else %}Уведомления, непрочитанных: {{ unread_notice_count }}{% endif %}">
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            <span class="navbar-action-text">{% if request.LANGUAGE_CODE == 'en' %}Notifications{% elif request.LANGUAGE_CODE == 'uk' %}Сповіщення{% else %}Уведомления{% endif %}</span>
+            <span data-unread-notice-count class="navbar-badge" {% if not unread_notice_count %}hidden{% endif %}>{{ unread_notice_count }}</span>
+          </a>
         {% endif %}
-        <form action="{% url 'set_language' %}" method="post" class="mr-3">
+        <form action="{% url 'set_language' %}" method="post" class="navbar-form">
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.get_full_path }}">
           <label class="sr-only" for="site-language">{% if request.LANGUAGE_CODE == 'ru' %}Язык{% elif request.LANGUAGE_CODE == 'uk' %}Мова{% else %}Language{% endif %}</label>
-          <select id="site-language" name="language" class="min-h-11 rounded-full border border-teal-700/30 bg-white px-3 text-sm text-teal-800 dark:bg-slate-900 dark:text-teal-200" onchange="this.form.submit()">
+          <select id="site-language" name="language" class="navbar-select" onchange="this.form.submit()">
             <option value="ru" {% if request.LANGUAGE_CODE == 'ru' %}selected{% endif %}>Русский</option>
             <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
             <option value="uk" {% if request.LANGUAGE_CODE == 'uk' %}selected{% endif %}>Українська</option>
           </select>
         </form>
-        <button id="theme-toggle" class="btn-circle border border-teal-700/30 text-teal-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-teal-50 dark:border-teal-300/30 dark:text-teal-200 dark:hover:bg-white/10" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{% if request.LANGUAGE_CODE == 'en' %}Theme{% elif request.LANGUAGE_CODE == 'uk' %}Тема{% else %}Тема{% endif %}" type="button" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Toggle theme{% elif request.LANGUAGE_CODE == 'uk' %}Перемкнути тему{% else %}Переключить тему{% endif %}" aria-pressed="false">
+        <button id="theme-toggle" class="btn-circle navbar-action" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{% if request.LANGUAGE_CODE == 'en' %}Theme{% elif request.LANGUAGE_CODE == 'uk' %}Тема{% else %}Тема{% endif %}" type="button" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Toggle theme{% elif request.LANGUAGE_CODE == 'uk' %}Перемкнути тему{% else %}Переключить тему{% endif %}" aria-pressed="false">
           <i class="bi bi-moon-stars-fill theme-moon" aria-hidden="true"></i>
           <i class="bi bi-sun-fill theme-sun" aria-hidden="true"></i>
         </button>
+        {% if request.user.is_authenticated %}
+          <div class="navbar-user">
+            {% if request.user.profile.avatar.name %}
+              <img src="{{ request.user.profile.avatar.url }}" alt="" class="navbar-avatar">
+            {% else %}
+              <i class="bi bi-person-circle navbar-avatar-icon" aria-hidden="true"></i>
+            {% endif %}
+            <span class="navbar-username">{{ request.user.username }}</span>
+            <button class="btn-circle navbar-menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Open menu{% elif request.LANGUAGE_CODE == 'uk' %}Відкрити меню{% else %}Открыть меню{% endif %}">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+          </div>
+        {% else %}
+          <div class="navbar-auth">
+            <a class="button-secondary button-small" href="{% url 'login' %}">{% if request.LANGUAGE_CODE == 'en' %}Sign in{% elif request.LANGUAGE_CODE == 'uk' %}Увійти{% else %}Войти{% endif %}</a>
+            <a class="button-primary button-small" href="{% url 'register' %}">{% if request.LANGUAGE_CODE == 'en' %}Register{% elif request.LANGUAGE_CODE == 'uk' %}Зареєструватися{% else %}Зарегистрироваться{% endif %}</a>
+          </div>
+        {% endif %}
+      </div>
     </div>
   </nav>
 
   <div class="app-layout">
-    <aside class="sidebar" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Main menu{% elif request.LANGUAGE_CODE == 'uk' %}Головне меню{% else %}Главное меню{% endif %}">
-      <a class="sidebar-brand" href="{% url 'home' %}">
-        <i class="bi bi-house-door-fill" aria-hidden="true"></i>
-        <span>{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}</span>
-      </a>
+    <aside id="sidebar" class="sidebar" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Main menu{% elif request.LANGUAGE_CODE == 'uk' %}Головне меню{% else %}Главное меню{% endif %}">
+      <div class="sidebar-header">
+        <a class="sidebar-brand" href="{% url 'home' %}">
+          <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+          <span>{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}</span>
+        </a>
+        <button class="btn-circle sidebar-close" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Close menu{% elif request.LANGUAGE_CODE == 'uk' %}Закрити меню{% else %}Закрыть меню{% endif %}">
+          <i class="bi bi-x" aria-hidden="true"></i>
+        </button>
+      </div>
       <div class="sidebar-user">
         {% if request.user.is_authenticated and request.user.profile.avatar.name %}
-          <img src="{{ request.user.profile.avatar.url }}" alt="{% if request.LANGUAGE_CODE == 'en' %}Avatar{% elif request.LANGUAGE_CODE == 'uk' %}Аватар{% else %}Аватар{% endif %} {{ request.user.username }}" class="h-10 w-10 rounded-full object-cover ring-2 ring-teal-100 dark:ring-teal-900">
+          <img src="{{ request.user.profile.avatar.url }}" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-teal-100 dark:ring-teal-900">
         {% else %}
           <i class="bi bi-person-circle" aria-hidden="true"></i>
         {% endif %}
@@ -72,66 +102,82 @@
       </div>
       <nav class="sidebar-nav" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Navigation{% elif request.LANGUAGE_CODE == 'uk' %}Навігація{% else %}Навигация{% endif %}">
         {% if request.user.is_authenticated %}
-          <a class="sidebar-link" href="{% url 'profile' %}">
-            <i class="bi bi-person-circle" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Profile{% elif request.LANGUAGE_CODE == 'uk' %}Профіль{% else %}Профиль{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'logout' %}">
-            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Sign out{% elif request.LANGUAGE_CODE == 'uk' %}Вийти{% else %}Выйти{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'chat-list-view' %}">
-            <i class="bi bi-chat-dots" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Chats{% elif request.LANGUAGE_CODE == 'uk' %}Чати{% else %}Чаты{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'search-user-for-chat' %}">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Find people{% elif request.LANGUAGE_CODE == 'uk' %}Пошук користувачів{% else %}Поиск пользователей{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'post_list' %}">
-            <i class="bi bi-file-text" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Posts{% elif request.LANGUAGE_CODE == 'uk' %}Дописи{% else %}Публикации{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'create_post' %}">
-            <i class="bi bi-plus-square" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Create a post{% elif request.LANGUAGE_CODE == 'uk' %}Створити допис{% else %}Создать публикацию{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'all_subscriptions' %}">
-            <i class="bi bi-people" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Subscriptions{% elif request.LANGUAGE_CODE == 'uk' %}Підписки{% else %}Подписки{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'recommendation_for_user' %}">
-            <i class="bi bi-lightbulb" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Recommendations{% elif request.LANGUAGE_CODE == 'uk' %}Рекомендації{% else %}Рекомендации{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'news_list' %}">
-            <i class="bi bi-newspaper" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}News{% elif request.LANGUAGE_CODE == 'uk' %}Новини{% else %}Новости{% endif %}</span>
-          </a>
-          {% if request.user.is_superuser or request.user.profile.role == 'admin' %}
-          <a class="sidebar-link" href="{% url 'create_news' %}">
-            <i class="bi bi-gear" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Create news{% elif request.LANGUAGE_CODE == 'uk' %}Створити новину{% else %}Создать новость{% endif %}</span>
-          </a>
-          {% endif %}
+          <div class="sidebar-section">
+            <span class="sidebar-section-title">{% if request.LANGUAGE_CODE == 'en' %}Social{% elif request.LANGUAGE_CODE == 'uk' %}Соціальне{% else %}Социальное{% endif %}</span>
+            <a class="sidebar-link" href="{% url 'chat-list-view' %}">
+              <i class="bi bi-chat-dots" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Chats{% elif request.LANGUAGE_CODE == 'uk' %}Чати{% else %}Чаты{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'search-user-for-chat' %}">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Find people{% elif request.LANGUAGE_CODE == 'uk' %}Пошук користувачів{% else %}Поиск пользователей{% endif %}</span>
+            </a>
+          </div>
+          <div class="sidebar-section">
+            <span class="sidebar-section-title">{% if request.LANGUAGE_CODE == 'en' %}Content{% elif request.LANGUAGE_CODE == 'uk' %}Контент{% else %}Контент{% endif %}</span>
+            <a class="sidebar-link" href="{% url 'post_list' %}">
+              <i class="bi bi-file-text" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Posts{% elif request.LANGUAGE_CODE == 'uk' %}Дописи{% else %}Публикации{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'create_post' %}">
+              <i class="bi bi-plus-square" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Create post{% elif request.LANGUAGE_CODE == 'uk' %}Створити допис{% else %}Создать публикацию{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'all_subscriptions' %}">
+              <i class="bi bi-people" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Subscriptions{% elif request.LANGUAGE_CODE == 'uk' %}Підписки{% else %}Подписки{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'recommendation_for_user' %}">
+              <i class="bi bi-lightbulb" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Recommendations{% elif request.LANGUAGE_CODE == 'uk' %}Рекомендації{% else %}Рекомендации{% endif %}</span>
+            </a>
+          </div>
+          <div class="sidebar-section">
+            <span class="sidebar-section-title">{% if request.LANGUAGE_CODE == 'en' %}News{% elif request.LANGUAGE_CODE == 'uk' %}Новини{% else %}Новости{% endif %}</span>
+            <a class="sidebar-link" href="{% url 'news_list' %}">
+              <i class="bi bi-newspaper" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}News{% elif request.LANGUAGE_CODE == 'uk' %}Новини{% else %}Новости{% endif %}</span>
+            </a>
+            {% if request.user.is_superuser or request.user.profile.role == 'admin' %}
+            <a class="sidebar-link" href="{% url 'create_news' %}">
+              <i class="bi bi-gear" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Create news{% elif request.LANGUAGE_CODE == 'uk' %}Створити новину{% else %}Создать новость{% endif %}</span>
+            </a>
+            {% endif %}
+          </div>
+          <div class="sidebar-section sidebar-section-account">
+            <span class="sidebar-section-title">{% if request.LANGUAGE_CODE == 'en' %}Account{% elif request.LANGUAGE_CODE == 'uk' %}Акаунт{% else %}Аккаунт{% endif %}</span>
+            <a class="sidebar-link" href="{% url 'profile' %}">
+              <i class="bi bi-person-circle" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Profile{% elif request.LANGUAGE_CODE == 'uk' %}Профіль{% else %}Профиль{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'logout' %}">
+              <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Sign out{% elif request.LANGUAGE_CODE == 'uk' %}Вийти{% else %}Выйти{% endif %}</span>
+            </a>
+          </div>
         {% else %}
-          <a class="sidebar-link" href="{% url 'login' %}">
-            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Sign in{% elif request.LANGUAGE_CODE == 'uk' %}Увійти{% else %}Войти{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'register' %}">
-            <i class="bi bi-person-plus" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Register{% elif request.LANGUAGE_CODE == 'uk' %}Зареєструватися{% else %}Зарегистрироваться{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'post_list' %}">
-            <i class="bi bi-file-text" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}Posts{% elif request.LANGUAGE_CODE == 'uk' %}Дописи{% else %}Публикации{% endif %}</span>
-          </a>
-          <a class="sidebar-link" href="{% url 'news_list' %}">
-            <i class="bi bi-newspaper" aria-hidden="true"></i>
-            <span>{% if request.LANGUAGE_CODE == 'en' %}News{% elif request.LANGUAGE_CODE == 'uk' %}Новини{% else %}Новости{% endif %}</span>
-          </a>
-          {% endif %}
+          <div class="sidebar-section">
+            <a class="sidebar-link" href="{% url 'login' %}">
+              <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Sign in{% elif request.LANGUAGE_CODE == 'uk' %}Увійти{% else %}Войти{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'register' %}">
+              <i class="bi bi-person-plus" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Register{% elif request.LANGUAGE_CODE == 'uk' %}Зареєструватися{% else %}Зарегистрироваться{% endif %}</span>
+            </a>
+          </div>
+          <div class="sidebar-section">
+            <a class="sidebar-link" href="{% url 'post_list' %}">
+              <i class="bi bi-file-text" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}Posts{% elif request.LANGUAGE_CODE == 'uk' %}Дописи{% else %}Публикации{% endif %}</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'news_list' %}">
+              <i class="bi bi-newspaper" aria-hidden="true"></i>
+              <span>{% if request.LANGUAGE_CODE == 'en' %}News{% elif request.LANGUAGE_CODE == 'uk' %}Новини{% else %}Новости{% endif %}</span>
+            </a>
+          </div>
+        {% endif %}
       </nav>
     </aside>
 
@@ -147,10 +193,30 @@
     </main>
   </div>
 
+  <nav class="mobile-tab-bar" aria-label="{% if request.LANGUAGE_CODE == 'en' %}Mobile navigation{% elif request.LANGUAGE_CODE == 'uk' %}Мобільна навігація{% else %}Мобильная навигация{% endif %}">
+    <div class="mobile-tab-bar-inner">
+      {% if request.user.is_authenticated %}
+        <a class="mobile-tab" href="{% url 'home' %}"><i class="bi bi-house-door-fill" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'chat-list-view' %}"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Chats{% elif request.LANGUAGE_CODE == 'uk' %}Чати{% else %}Чаты{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'post_list' %}"><i class="bi bi-file-text" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Posts{% elif request.LANGUAGE_CODE == 'uk' %}Дописи{% else %}Публикации{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'search-user-for-chat' %}"><i class="bi bi-search" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Find{% elif request.LANGUAGE_CODE == 'uk' %}Пошук{% else %}Поиск{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'profile' %}"><i class="bi bi-person-circle" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Profile{% elif request.LANGUAGE_CODE == 'uk' %}Профіль{% else %}Профиль{% endif %}</span></a>
+      {% else %}
+        <a class="mobile-tab" href="{% url 'home' %}"><i class="bi bi-house-door-fill" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Home{% elif request.LANGUAGE_CODE == 'uk' %}Головна{% else %}Главная{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'post_list' %}"><i class="bi bi-file-text" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Posts{% elif request.LANGUAGE_CODE == 'uk' %}Дописи{% else %}Публикации{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'news_list' %}"><i class="bi bi-newspaper" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}News{% elif request.LANGUAGE_CODE == 'uk' %}Новини{% else %}Новости{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Sign in{% elif request.LANGUAGE_CODE == 'uk' %}Увійти{% else %}Войти{% endif %}</span></a>
+        <a class="mobile-tab" href="{% url 'register' %}"><i class="bi bi-person-plus" aria-hidden="true"></i><span>{% if request.LANGUAGE_CODE == 'en' %}Register{% elif request.LANGUAGE_CODE == 'uk' %}Зареєструватися{% else %}Зарегистрироваться{% endif %}</span></a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
   {% if request.user.is_authenticated %}
     <div id="notification-toast-region" class="fixed right-4 top-4 z-50 space-y-2" aria-live="polite" aria-atomic="false"></div>
     <script src="{% static 'notifications.js' %}?v=2"></script>
   {% endif %}
-  <script src="{% static 'main.js' %}?v=9"></script>
+  <script src="{% static 'main.js' %}?v=10"></script>
 </body>
 </html>

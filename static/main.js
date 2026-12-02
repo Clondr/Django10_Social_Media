@@ -180,6 +180,70 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Sidebar toggle functionality
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
+    const sidebarClose = document.querySelector('.sidebar-close');
+    const navbarMenuToggle = document.querySelector('.navbar-menu-toggle');
+
+    function setSidebarState(isOpen) {
+        if (!sidebar) return;
+        sidebar.classList.toggle('is-open', isOpen);
+        sidebar.setAttribute('aria-hidden', String(!isOpen));
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.toggle('is-visible', isOpen);
+        }
+        if (navbarMenuToggle) {
+            navbarMenuToggle.setAttribute('aria-expanded', String(isOpen));
+        }
+        document.body.classList.toggle('sidebar-open', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    if (navbarMenuToggle && sidebar) {
+        navbarMenuToggle.addEventListener('click', () => {
+            const isOpen = !sidebar.classList.contains('is-open');
+            setSidebarState(isOpen);
+        });
+    }
+
+    if (sidebarClose) {
+        sidebarClose.addEventListener('click', () => setSidebarState(false));
+    }
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', (event) => {
+            if (event.target === sidebarBackdrop) setSidebarState(false);
+        });
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar?.classList.contains('is-open')) {
+            setSidebarState(false);
+        }
+    });
+
+    // Close sidebar on link click (mobile/tablet)
+    if (sidebar) {
+        sidebar.querySelectorAll('a.sidebar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) setSidebarState(false);
+            });
+        });
+    }
+
+    // Mobile tab bar active state
+    const mobileTabs = document.querySelectorAll('.mobile-tab');
+    const currentPath = window.location.pathname;
+    mobileTabs.forEach(tab => {
+        const href = tab.getAttribute('href');
+        if (href && currentPath.startsWith(href) && href !== '/') {
+            tab.classList.add('is-active');
+        } else if (href === '/' && currentPath === '/') {
+            tab.classList.add('is-active');
+        }
+    });
+
     try {
         const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
         tooltipTriggerList.map(function (el) {

@@ -18,7 +18,7 @@
                 </div>
             </div>
             {% else %}
-            <img src="{{ chat.other_participant.avatar.url }}" alt="Аватар {{ chat.other_participant.user.username }}" class="h-14 w-14 rounded-full object-cover">
+            <img src="{{ chat.other_participant.avatar.url }}" alt="Аватар {{ chat.other_participant.user.username }}" class="message-avatar" style="width: 3.5rem; height: 3.5rem;">
             {% endif %}
             <a class="button-primary button-small" href="{% url 'chat-view' chat.id %}">
             {% if chat.participant_count > 2 %}{% blocktrans with count=chat.participant_count %}Група · {{ count }} учасників{% endblocktrans %}{% else %}{{ chat.other_participant.user.username }}{% endif %}
@@ -32,7 +32,7 @@
         </li>
         {% empty %}
         <li class="list-item empty-state">{% translate "Поки що у вас немає чатів." %}</li>
-        <li><a href="{% url 'search-user-for-chat' %}" class="button-primary mt-4 inline-flex">{% translate "Почати новий чат" %}</a></li>
+        <li class="list-item"><a href="{% url 'search-user-for-chat' %}" class="button-primary">{% translate "Почати новий чат" %}</a></li>
         {% endfor %}
     </ul>
     {% endblock %}
