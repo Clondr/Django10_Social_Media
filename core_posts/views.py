@@ -3,13 +3,14 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Prefetch, Count
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from django.http import Http404
 from django.utils.translation import gettext as _
+from django.db import IntegrityError, transaction
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from .models import Post, Comment, Reaction, Subscription, News
 from .forms import NewsForm, PostForm, CommentForm
 from django.contrib.auth.models import User
+from core_profile.models import Profile
 from core_profile.notifications import create_notice, notifications_enabled
 # Create your views here.
 
@@ -39,10 +40,13 @@ def post_detail(request, post_id):
         dislike_count=Count('reactions', filter=Q(reactions__reaction_type='dislike'))
     ), id=post_id)
     user_reaction = None
+    user_has_commented = False
     if request.user.is_authenticated:
         user_reaction = post.reactions.filter(
             user=request.user
         ).values_list('reaction_type', flat=True).first()
+        # Use prefetched comments to avoid extra query
+        user_has_commented = any(c.author_id == request.user.id for c in post.comments.all())
     return render(request, 'core_posts/post_detail.html', {
         'post': post,
         'file_kind': post.file_kind,
@@ -51,6 +55,7 @@ def post_detail(request, post_id):
             'dislike': post.dislike_count,
         },
         'user_reaction': user_reaction,
+        'user_has_commented': user_has_commented,
     })
 
 
@@ -84,7 +89,7 @@ def delete_post(request, post_id):
         if is_admin and notifications_enabled(post.author.profile, 'receive_administration_notifications'):
             create_notice(
                 post.author.profile,
-                _(f'Your post "{post.title}" was deleted by an administrator.'),
+                _('Your post "{title}" was deleted by an administrator.').format(title=post.title),
                 'administration',
             )
         return redirect('post_list')
@@ -106,7 +111,7 @@ def delete_post_attachment(request, post_id):
         if is_admin and notifications_enabled(post.author.profile, 'receive_administration_notifications'):
             create_notice(
                 post.author.profile,
-                _(f'An administrator deleted an attachment from your post "{post.title}".'),
+                _('An administrator deleted an attachment from your post "{title}".').format(title=post.title),
                 'administration',
             )
         post.save()
@@ -145,20 +150,20 @@ def edit_post(request, post_id):
 
 @login_required
 def create_comment(request, post_id):
-    # Logic to handle comment creation for a specific post
     post = get_object_or_404(Post, id=post_id)
-
-    # Check if user already commented
-    if post.has_user_commented(request.user):
-        return render(request, 'core_posts/create_comment.html', {'post': post, 'error': _('You have already commented on this post.')})
 
     if request.method == 'POST':
         form = CommentForm(request.POST)
         if form.is_valid():
             comment = form.save(commit=False)
             comment.author = request.user
-            comment.save()
-            post.comments.add(comment)
+            comment.post = post
+            try:
+                with transaction.atomic():
+                    comment.save()
+            except IntegrityError:
+                # Duplicate comment - redirect to post detail instead of showing error
+                return redirect('post_detail', post_id=post.id)
             return redirect('post_detail', post_id=post.id)
     else:
         form = CommentForm()
@@ -168,9 +173,8 @@ def create_comment(request, post_id):
 
 @login_required
 def delete_comment(request, post_id, comment_id):
-    # Logic to delete a specific comment by its ID for a specific post
     post = get_object_or_404(Post.objects.select_related('author', 'author__profile'), id=post_id)
-    comment = get_object_or_404(Comment.objects.select_related('author', 'author__profile'), id=comment_id)
+    comment = get_object_or_404(Comment.objects.select_related('author', 'author__profile'), id=comment_id, post=post)
 
     is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
     is_author = request.user == comment.author
@@ -179,12 +183,11 @@ def delete_comment(request, post_id, comment_id):
         return redirect('home')
 
     if request.method == 'POST':
-        post.comments.remove(comment)
         comment.delete()
         if is_admin and notifications_enabled(comment.author.profile, 'receive_administration_notifications'):
             create_notice(
                 comment.author.profile,
-                _(f'Your comment on post "{post.title}" was deleted by an administrator.'),
+                _('Your comment on post "{title}" was deleted by an administrator.').format(title=post.title),
                 'administration',
             )
         return redirect('post_detail', post_id=post.id)
@@ -194,14 +197,15 @@ def delete_comment(request, post_id, comment_id):
 
 @login_required
 def edit_comment(request, comment_id):
-    comment = get_object_or_404(Comment.objects.select_related('author', 'author__profile'), id=comment_id)
-    post = get_object_or_404(Post.objects.filter(comments=comment))
+    comment = get_object_or_404(Comment.objects.select_related('author', 'author__profile', 'post'), id=comment_id)
+    post = comment.post
 
     is_admin = hasattr(request.user, 'profile') and request.user.profile.role == 'admin'
 
+    if request.user != comment.author and not is_admin:
+        return redirect('home')
+
     if request.method == 'POST':
-        if request.user != comment.author and not is_admin:
-            return redirect('home')
         form = CommentForm(request.POST, instance=comment)
         if form.is_valid():
             form.save()
@@ -301,10 +305,10 @@ def subscribe_to_user(request, user_id):
         if notifications_enabled(user_to_follow.profile, 'receive_subscription_notifications'):
             create_notice(
                 user_to_follow.profile,
-                _(f'{request.user.username} subscribed to you.'),
+                _('{username} subscribed to you.').format(username=request.user.username),
                 'subscription',
             )
-        return JsonResponse({'message': _(f'You are now following {user_to_follow.username}.')})
+        return JsonResponse({'message': _('You are now following {username}.').format(username=user_to_follow.username)})
     return JsonResponse({'error': _('POST required.')}, status=405)
 
 
@@ -321,7 +325,7 @@ def unsubscribe_from_user(request, user_id):
         subscription = Subscription.objects.filter(user=user_to_unfollow, follower=request.user).first()
         if subscription:
             subscription.delete()
-            return JsonResponse({'message': _(f'You have unsubscribed from {user_to_unfollow.username}.')})
+            return JsonResponse({'message': _('You have unsubscribed from {username}.').format(username=user_to_unfollow.username)})
         else:
             return JsonResponse({'error': _('You are not following this user.')}, status=400)
     return JsonResponse({'error': _('POST required.')}, status=405)
@@ -334,22 +338,20 @@ def recommendation_for_user(request):
     if not user_profile:
         return render(request, 'core_posts/ribbon.html', {'recommended_posts': Post.objects.none()})
 
-    # Get the friends of the current user (handle missing friends field)
-    friends = getattr(user_profile, 'friends', None)
-    friend_profiles = friends.all() if friends else user_profile.__class__.objects.none()
+    # Get friend user IDs directly to avoid complex joins through Profile
+    friend_user_ids = list(user_profile.friends.values_list('user_id', flat=True)) if hasattr(user_profile, 'friends') else []
 
     # Get the users the current user is subscribed to
-    subscriptions = Subscription.objects.filter(follower=request.user).values_list('user', flat=True)
+    subscriptions = list(Subscription.objects.filter(follower=request.user).values_list('user', flat=True))
 
-    # Get posts from friends that the user hasn't commented on yet
+    # Get posts from friends/subscribed authors that the user hasn't commented on yet
+    commented_post_ids = list(Comment.objects.filter(author=request.user).values_list('post_id', flat=True))
     recommended_posts = Post.objects.filter(
-        Q(author__profile__in=friend_profiles) |
+        Q(author_id__in=friend_user_ids) |
         Q(author_id__in=subscriptions)
     ).exclude(
-        comments__author=request.user
-    ).distinct().order_by('-created_at')
-
-    # Note: file_kind is accessed via the property in the template, so no need to set it here
+        id__in=commented_post_ids
+    ).order_by('-created_at')
 
     return render(request, 'core_posts/ribbon.html', {
         'recommended_posts': recommended_posts,

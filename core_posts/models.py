@@ -3,19 +3,24 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.contrib.contenttypes.models import ContentType
-from core.utils.validators import FileTypeValidator, ALL_ALLOWED_MIME_TYPES, MAX_VIDEO_SIZE
+from core.utils.validators import FileTypeValidator, ALL_ALLOWED_MIME_TYPES, MAX_VIDEO_SIZE, get_file_kind, FileCleanupMixin
 
 # Create your models here.
 class Comment(models.Model):
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    post = models.ForeignKey('Post', on_delete=models.CASCADE, related_name='comments')
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
-        return self.content[:25]  # Return the first 25 characters of the comment
+    class Meta:
+        # Prevent duplicate comments by same user on same post
+        unique_together = ('author', 'post')
 
-class Post(models.Model):
+    def __str__(self):
+        return self.content[:25]
+
+class Post(FileCleanupMixin, models.Model):
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE)
     title = models.CharField(max_length=255)
     content = models.TextField()
@@ -27,46 +32,14 @@ class Post(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    comments = models.ManyToManyField(Comment, related_name='post_comments', blank=True)
     reactions = GenericRelation('Reaction', related_query_name='post')
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self._original_file_name = self.file.name if self.file else None
 
     def __str__(self):
         return self.title
 
     @property
     def file_kind(self):
-        """Determine the attachment type based on file extension."""
-        if not self.file:
-            return None
-        name = self.file.name.lower()
-        image_exts = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg', '.ico')
-        video_exts = ('.mp4', '.webm', '.ogg', '.mov', '.avi', '.mkv')
-        audio_exts = ('.mp3', '.wav', '.ogg', '.m4a', '.flac', '.opus')
-        if name.endswith(image_exts):
-            return 'image'
-        if name.endswith(video_exts):
-            return 'video'
-        if name.endswith(audio_exts):
-            return 'audio'
-        return 'document'
-
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        if self._original_file_name and self._original_file_name != self.file.name:
-            self.file.storage.delete(self._original_file_name)
-        # Update the stored original file name for subsequent saves
-        self._original_file_name = self.file.name if self.file else None
-
-    def has_user_commented(self, user):
-        """
-        Check if the user has already commented on this post.
-        Returns True if the user has commented, False otherwise.
-        """
-        return self.comments.filter(author=user).exists()
+        return get_file_kind(self.file)
 
 
 class Reaction(models.Model):
@@ -97,7 +70,7 @@ class Subscription(models.Model):
     def __str__(self):
         return f"{self.follower.username} is following {self.user.username}"
 
-class News(models.Model):
+class News(FileCleanupMixin, models.Model):
     author = models.ForeignKey('auth.User', on_delete=models.SET_NULL, null=True, blank=True)
     title = models.CharField(max_length=255)
     content = models.TextField()
@@ -110,36 +83,14 @@ class News(models.Model):
     )
     reactions = GenericRelation('Reaction', related_query_name='news')
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self._original_file_name = self.file.name if self.file else None
+    file_field_name = 'file'
 
     def __str__(self):
         return self.title
 
     @property
     def file_kind(self):
-        """Determine the attachment type based on file extension."""
-        if not self.file:
-            return None
-        name = self.file.name.lower()
-        image_exts = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg', '.ico')
-        video_exts = ('.mp4', '.webm', '.ogg', '.mov', '.avi', '.mkv')
-        audio_exts = ('.mp3', '.wav', '.ogg', '.m4a', '.flac', '.opus')
-        if name.endswith(image_exts):
-            return 'image'
-        if name.endswith(video_exts):
-            return 'video'
-        if name.endswith(audio_exts):
-            return 'audio'
-        return 'document'
-
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        if self._original_file_name and self._original_file_name != self.file.name:
-            self.file.storage.delete(self._original_file_name)
-        # Update the stored original file name for subsequent saves
-        self._original_file_name = self.file.name if self.file else None
+        return get_file_kind(self.file)
 
 
 @receiver(post_delete, sender=Post)

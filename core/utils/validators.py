@@ -162,3 +162,41 @@ def validate_file_extension(file, allowed_extensions=None):
         raise ValidationError(
             f'File extension "{ext}" is not allowed.'
         )
+
+
+def get_file_kind(file_field):
+    """Determine the attachment type based on file extension."""
+    if not file_field or not file_field.name:
+        return None
+    name = file_field.name.lower()
+    image_exts = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg', '.ico')
+    video_exts = ('.mp4', '.webm', '.ogg', '.mov', '.avi', '.mkv')
+    audio_exts = ('.mp3', '.wav', '.ogg', '.m4a', '.flac', '.opus')
+    if name.endswith(image_exts):
+        return 'image'
+    if name.endswith(video_exts):
+        return 'video'
+    if name.endswith(audio_exts):
+        return 'audio'
+    return 'document'
+
+
+class FileCleanupMixin:
+    """Mixin to delete old file on save when file field changes."""
+
+    file_field_name = 'file'
+
+    def save(self, *args, **kwargs):
+        # Fetch old file name from DB before save to avoid race condition
+        old_file_name = None
+        if self.pk:
+            old_file_name = type(self).objects.filter(pk=self.pk).values_list(self.file_field_name, flat=True).first()
+
+        super().save(*args, **kwargs)
+
+        # Delete old file after successful save
+        file_field = getattr(self, self.file_field_name, None)
+        new_file_name = file_field.name if file_field else None
+        if old_file_name and old_file_name != new_file_name:
+            if file_field:
+                file_field.storage.delete(old_file_name)
