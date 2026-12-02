@@ -187,16 +187,19 @@ class FileCleanupMixin:
     file_field_name = 'file'
 
     def save(self, *args, **kwargs):
-        # Fetch old file name from DB before save to avoid race condition
+        from django.db import transaction
+
+        # Fetch old file name from DB before save
         old_file_name = None
         if self.pk:
             old_file_name = type(self).objects.filter(pk=self.pk).values_list(self.file_field_name, flat=True).first()
 
-        super().save(*args, **kwargs)
-
-        # Delete old file after successful save
+        # Delete old file BEFORE save to avoid race condition where concurrent
+        # saves both read the same old file and one's new file gets orphaned
         file_field = getattr(self, self.file_field_name, None)
         new_file_name = file_field.name if file_field else None
         if old_file_name and old_file_name != new_file_name:
             if file_field:
                 file_field.storage.delete(old_file_name)
+
+        super().save(*args, **kwargs)

@@ -46,7 +46,7 @@ def post_detail(request, post_id):
             user=request.user
         ).values_list('reaction_type', flat=True).first()
         # Use prefetched comments to avoid extra query
-        user_has_commented = any(c.author_id == request.user.id for c in post.comments.all())
+        user_has_commented = post.comments.filter(author=request.user).exists()
     return render(request, 'core_posts/post_detail.html', {
         'post': post,
         'file_kind': post.file_kind,
